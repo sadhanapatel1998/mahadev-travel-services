@@ -1,0 +1,231 @@
+<?php
+ob_start();
+require_once __DIR__ . '/includes/data.php';
+
+$pageTitle = 'Contact Us | Mahadev Travel Services';
+$metaDescription = 'Contact Mahadev Travel Services for tourist visa guidance, air ticketing, hotel booking, tour packages, and passport assistance.';
+$activeMenu = 'contact';
+
+$phone = trim((string)($businessInfo['phone'] ?? ''));
+$whatsappRaw = trim((string)($businessInfo['whatsapp'] ?? ''));
+$whatsappDigits = preg_replace('/\D+/', '', $whatsappRaw);
+$email = trim((string)($businessInfo['email'] ?? ''));
+$address = trim((string)($businessInfo['address'] ?? ''));
+$officeHours = trim((string)($businessInfo['office_hours'] ?? ''));
+$hasAnyContact = ($phone !== '' || $whatsappDigits !== '' || $email !== '' || $address !== '' || $officeHours !== '');
+$isWhatsappConfigured = ($whatsappDigits !== '');
+?>
+<main id="main-content">
+    <section class="page-banner">
+        <div class="container">
+            <nav class="breadcrumb-banner mb-2" aria-label="Breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.php">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Contact Us</li>
+                </ol>
+            </nav>
+            <h1>Contact Mahadev Travel Services</h1>
+            <p class="lead">Send a general travel enquiry or reach out using our available contact channels.</p>
+        </div>
+    </section>
+
+    <section class="section-pad bg-ivory">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="mts-card p-4 h-100 bg-white">
+                        <span class="section-eyebrow">Get in Touch</span>
+                        <h2 class="h4 fw-bold mb-3">Agency Contact Details</h2>
+
+                        <?php if ($hasAnyContact): ?>
+                            <ul class="list-unstyled d-grid gap-3 mb-0">
+                                <?php if ($phone !== ''): ?>
+                                    <li class="d-flex gap-3">
+                                        <span class="service-icon-box flex-shrink-0" aria-hidden="true">
+                                            <i class="bi bi-telephone-fill"></i>
+                                        </span>
+                                        <div>
+                                            <strong class="d-block">Call Us</strong>
+                                            <a href="tel:<?= htmlspecialchars(preg_replace('/\s+/', '', $phone), ENT_QUOTES, 'UTF-8') ?>" class="text-decoration-none text-navy">
+                                                <?= htmlspecialchars($phone, ENT_QUOTES, 'UTF-8') ?>
+                                            </a>
+                                        </div>
+                                    </li>
+                                <?php endif; ?>
+
+                                <?php if ($whatsappDigits !== ''): ?>
+                                    <li class="d-flex gap-3">
+                                        <span class="service-icon-box flex-shrink-0" aria-hidden="true">
+                                            <i class="bi bi-whatsapp"></i>
+                                        </span>
+                                        <div>
+                                            <strong class="d-block">WhatsApp</strong>
+                                            <a href="https://wa.me/<?= htmlspecialchars($whatsappDigits, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-navy">
+                                                <?= htmlspecialchars($whatsappRaw, ENT_QUOTES, 'UTF-8') ?>
+                                            </a>
+                                        </div>
+                                    </li>
+                                <?php endif; ?>
+
+                                <?php if ($email !== ''): ?>
+                                    <li class="d-flex gap-3">
+                                        <span class="service-icon-box flex-shrink-0" aria-hidden="true">
+                                            <i class="bi bi-envelope-fill"></i>
+                                        </span>
+                                        <div>
+                                            <strong class="d-block">Email</strong>
+                                            <a href="mailto:<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>" class="text-decoration-none text-navy">
+                                                <?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>
+                                            </a>
+                                        </div>
+                                    </li>
+                                <?php endif; ?>
+
+                                <?php if ($address !== ''): ?>
+                                    <li class="d-flex gap-3">
+                                        <span class="service-icon-box flex-shrink-0" aria-hidden="true">
+                                            <i class="bi bi-geo-alt-fill"></i>
+                                        </span>
+                                        <div>
+                                            <strong class="d-block">Office Address</strong>
+                                            <span class="text-muted"><?= htmlspecialchars($address, ENT_QUOTES, 'UTF-8') ?></span>
+                                        </div>
+                                    </li>
+                                <?php endif; ?>
+
+                                <?php if ($officeHours !== ''): ?>
+                                    <li class="d-flex gap-3">
+                                        <span class="service-icon-box flex-shrink-0" aria-hidden="true">
+                                            <i class="bi bi-clock-fill"></i>
+                                        </span>
+                                        <div>
+                                            <strong class="d-block">Office Hours</strong>
+                                            <span class="text-muted"><?= htmlspecialchars($officeHours, ENT_QUOTES, 'UTF-8') ?></span>
+                                        </div>
+                                    </li>
+                                <?php endif; ?>
+                            </ul>
+                        <?php else: ?>
+                            <div class="alert alert-light border mb-0" role="status">
+                                <p class="mb-2 fw-semibold text-navy">Contact Details Pending Configuration</p>
+                                <p class="small text-muted mb-0">
+                                    Phone, WhatsApp, email, and office address will appear here automatically once configured in <code>includes/data.php</code>.
+                                </p>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="mts-card p-4 p-md-5 bg-white">
+                        <span class="section-eyebrow">General Enquiry</span>
+                        <h2 class="h4 fw-bold mb-2">Send Us Your Travel Requirement</h2>
+                        <p class="text-muted small mb-4">
+                            Fill in the details below. On submission, WhatsApp will open with your pre-filled enquiry so you can review and send it directly.
+                        </p>
+
+                        <?php if (!$isWhatsappConfigured): ?>
+                            <div class="alert alert-warning d-flex align-items-start gap-2 mb-4" role="alert">
+                                <i class="bi bi-exclamation-triangle-fill flex-shrink-0 mt-1" aria-hidden="true"></i>
+                                <div>
+                                    <strong>WhatsApp Enquiry Unavailable:</strong> The agency WhatsApp number is not configured in <code>includes/data.php</code> yet. Once a WhatsApp number is added, submitting this form will open WhatsApp with your enquiry details.
+                                </div>
+                            </div>
+                        <?php endif; ?>
+
+                        <form
+                            id="contactEnquiryForm"
+                            class="js-whatsapp-enquiry-form"
+                            data-whatsapp="<?= htmlspecialchars($whatsappDigits, ENT_QUOTES, 'UTF-8') ?>"
+                            novalidate
+                        >
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="contactEnquiryName" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="contactEnquiryName"
+                                        name="name"
+                                        autocomplete="name"
+                                        placeholder="Enter your full name"
+                                        required
+                                    >
+                                    <div class="invalid-feedback">Please enter your full name.</div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="contactEnquiryMobile" class="form-label fw-semibold">Mobile Number <span class="text-danger">*</span></label>
+                                    <input
+                                        type="tel"
+                                        class="form-control"
+                                        id="contactEnquiryMobile"
+                                        name="mobile"
+                                        autocomplete="tel"
+                                        inputmode="tel"
+                                        placeholder="e.g., +91 98765 43210"
+                                        required
+                                    >
+                                    <div class="invalid-feedback">Please enter a valid mobile number (7 to 15 digits).</div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="contactEnquiryService" class="form-label fw-semibold">Service Required <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="contactEnquiryService" name="service" required>
+                                        <option value="">Select a service...</option>
+                                        <?php foreach ($enquiryServiceOptions as $option): ?>
+                                            <option value="<?= htmlspecialchars($option, ENT_QUOTES, 'UTF-8') ?>">
+                                                <?= htmlspecialchars($option, ENT_QUOTES, 'UTF-8') ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                    <div class="invalid-feedback">Please select the service you need.</div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="contactEnquiryDestination" class="form-label fw-semibold">Destination / Package</label>
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="contactEnquiryDestination"
+                                        name="destination"
+                                        placeholder="e.g., Dubai, Kerala, Schengen"
+                                    >
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="contactEnquiryMessage" class="form-label fw-semibold">Message &amp; Travel Dates <span class="text-danger">*</span></label>
+                                    <textarea
+                                        class="form-control"
+                                        id="contactEnquiryMessage"
+                                        name="message"
+                                        rows="4"
+                                        placeholder="Share preferred travel dates, number of travellers, or specific questions..."
+                                        required
+                                    ></textarea>
+                                    <div class="invalid-feedback">Please enter a brief message about your travel enquiry.</div>
+                                </div>
+                            </div>
+
+                            <div class="js-form-status mt-3" aria-live="polite"></div>
+
+                            <div class="mt-4">
+                                <button
+                                    type="submit"
+                                    class="btn btn-saffron btn-lg px-4"
+                                    <?= !$isWhatsappConfigured ? 'disabled aria-disabled="true"' : '' ?>
+                                >
+                                    <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>Continue to WhatsApp
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<?php
+$content = ob_get_clean();
+require __DIR__ . '/layout.php';
+?>
