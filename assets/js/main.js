@@ -18,6 +18,14 @@
         }
 
         enquiryModal.addEventListener('show.bs.modal', function (event) {
+            var openOffcanvas = document.querySelector('.offcanvas-xl.show');
+            if (openOffcanvas && typeof bootstrap !== 'undefined') {
+                var offcanvasInstance = bootstrap.Offcanvas.getInstance(openOffcanvas);
+                if (offcanvasInstance) {
+                    offcanvasInstance.hide();
+                }
+            }
+
             var trigger = event.relatedTarget;
             if (!trigger) {
                 return;
@@ -186,18 +194,37 @@
     }
 
     /**
-     * Progressive-enhancement category filter on Tour Packages page.
+     * Progressive-enhancement category + keyword filter on Tour Packages page.
      */
     function initPackageFilters() {
         var filterButtons = document.querySelectorAll('[data-package-filter]');
         var packageItems = document.querySelectorAll('[data-package-category]');
+        var searchInput = document.getElementById('packageSearchInput');
         if (!filterButtons.length || !packageItems.length) {
             return;
         }
 
+        var activeCategory = 'All';
+        filterButtons.forEach(function (btn) {
+            if (btn.getAttribute('aria-pressed') === 'true') {
+                activeCategory = btn.getAttribute('data-package-filter') || 'All';
+            }
+        });
+
+        function applyFilters() {
+            var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            packageItems.forEach(function (item) {
+                var itemCat = item.getAttribute('data-package-category') || '';
+                var itemSearch = item.getAttribute('data-package-search') || '';
+                var matchesCat = (activeCategory === 'All' || itemCat === activeCategory);
+                var matchesSearch = (query === '' || itemSearch.indexOf(query) !== -1);
+                item.classList.toggle('d-none', !(matchesCat && matchesSearch));
+            });
+        }
+
         filterButtons.forEach(function (button) {
             button.addEventListener('click', function () {
-                var selected = button.getAttribute('data-package-filter');
+                activeCategory = button.getAttribute('data-package-filter') || 'All';
 
                 filterButtons.forEach(function (btn) {
                     var isCurrent = btn === button;
@@ -206,13 +233,13 @@
                     btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
                 });
 
-                packageItems.forEach(function (item) {
-                    var itemCat = item.getAttribute('data-package-category');
-                    var shouldShow = (selected === 'All' || itemCat === selected);
-                    item.classList.toggle('d-none', !shouldShow);
-                });
+                applyFilters();
             });
         });
+
+        if (searchInput) {
+            searchInput.addEventListener('input', applyFilters);
+        }
     }
 
     /**
@@ -333,6 +360,173 @@
         });
     }
 
+    /**
+     * Mobile offcanvas sub-dropdown accordion toggle (< 1200px).
+     * Keeps International & Domestic submenus collapsed by default until tapped.
+     */
+    function initMobileSubmenus() {
+        var parents = document.querySelectorAll('.mts-submenu-parent');
+        if (!parents.length) {
+            return;
+        }
+
+        parents.forEach(function (parent) {
+            var trigger = parent.querySelector(':scope > .dropdown-item');
+            if (!trigger) {
+                return;
+            }
+
+            trigger.setAttribute('aria-expanded', 'false');
+
+            trigger.addEventListener('click', function (event) {
+                if (window.innerWidth >= 1200) {
+                    return;
+                }
+
+                event.preventDefault();
+                event.stopPropagation();
+
+                var willOpen = !parent.classList.contains('is-open');
+
+                // Close sibling submenus so both aren't open at once
+                parents.forEach(function (other) {
+                    if (other !== parent) {
+                        other.classList.remove('is-open');
+                        var otherTrigger = other.querySelector(':scope > .dropdown-item');
+                        if (otherTrigger) {
+                            otherTrigger.setAttribute('aria-expanded', 'false');
+                        }
+                    }
+                });
+
+                parent.classList.toggle('is-open', willOpen);
+                trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            });
+        });
+    }
+
+    /**
+     * Synchronized hero banner typewriter + auto-slide controller.
+     * Types out the active slide's title smoothly, pauses, then advances to the next slide.
+     */
+    function initHeroTypewriterSlider() {
+        var carouselEl = document.getElementById('heroTravelCarousel');
+        if (!carouselEl || typeof bootstrap === 'undefined') {
+            return;
+        }
+
+        var carousel = bootstrap.Carousel.getOrCreateInstance(carouselEl, {
+            interval: false,
+            ride: false,
+            wrap: true
+        });
+
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var rafId = null;
+        var slideTimer = null;
+
+        function clearTimers() {
+            if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+            if (slideTimer) {
+                clearTimeout(slideTimer);
+                slideTimer = null;
+            }
+        }
+
+        function typeActiveSlide() {
+            clearTimers();
+
+            var activeSlide = carouselEl.querySelector('.carousel-item.active');
+            if (!activeSlide) {
+                return;
+            }
+
+            var titleEl = activeSlide.querySelector('.hero-type-title');
+            if (!titleEl) {
+                return;
+            }
+
+            var fullText = titleEl.getAttribute('data-type-text') || '';
+            if (reducedMotion) {
+                titleEl.textContent = fullText;
+                slideTimer = setTimeout(function () {
+                    carousel.next();
+                }, 4000);
+                return;
+            }
+
+            // Group characters inside word wrappers so lines break only between words, never mid-word
+            titleEl.textContent = '';
+            var charSpans = [];
+            var words = fullText.split(/(\s+)/);
+            words.forEach(function (token) {
+                if (/^\s+$/.test(token)) {
+                    var spaceSpan = document.createElement('span');
+                    spaceSpan.className = 'hero-type-char is-space';
+                    spaceSpan.textContent = token;
+                    titleEl.appendChild(spaceSpan);
+                    charSpans.push(spaceSpan);
+                } else if (token.length > 0) {
+                    var wordSpan = document.createElement('span');
+                    wordSpan.className = 'hero-type-word';
+                    for (var j = 0; j < token.length; j++) {
+                        var letterSpan = document.createElement('span');
+                        letterSpan.className = 'hero-type-char';
+                        letterSpan.textContent = token[j];
+                        wordSpan.appendChild(letterSpan);
+                        charSpans.push(letterSpan);
+                    }
+                    titleEl.appendChild(wordSpan);
+                }
+            });
+
+            var cursorEl = document.createElement('span');
+            cursorEl.className = 'hero-type-cursor';
+            cursorEl.setAttribute('aria-hidden', 'true');
+            titleEl.prepend(cursorEl);
+
+            var charIndex = 0;
+            var lastTime = performance.now();
+            var charInterval = 75;
+
+            function step(now) {
+                if (now - lastTime >= charInterval) {
+                    lastTime = now;
+                    if (charIndex < charSpans.length) {
+                        var currentChar = charSpans[charIndex];
+                        currentChar.classList.add('is-typed');
+                        currentChar.after(cursorEl);
+                        charIndex += 1;
+                    }
+                }
+
+                if (charIndex < charSpans.length) {
+                    rafId = requestAnimationFrame(step);
+                } else {
+                    rafId = null;
+                    slideTimer = setTimeout(function () {
+                        carousel.next();
+                    }, 2200);
+                }
+            }
+
+            rafId = requestAnimationFrame(step);
+        }
+
+        carouselEl.addEventListener('slide.bs.carousel', function () {
+            clearTimers();
+        });
+
+        carouselEl.addEventListener('slid.bs.carousel', function () {
+            typeActiveSlide();
+        });
+
+        typeActiveSlide();
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
         initEnquiryModalPrefill();
         initEnquiryForms();
@@ -340,5 +534,7 @@
         initHeroQuickBar();
         initScrollAnimations();
         initHorizontalSliders();
+        initMobileSubmenus();
+        initHeroTypewriterSlider();
     });
 })();

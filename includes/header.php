@@ -160,25 +160,125 @@ $hasLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png');
                         data-bs-toggle="modal" data-bs-target="#enquiryModal" data-service="General Travel Enquiry">
                         <i class="bi bi-chat-dots-fill me-1" aria-hidden="true"></i>Get a Quote
                     </button>
-                    <button class="navbar-toggler border-warning border-opacity-50" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNav"
-                        aria-controls="primaryNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <button class="navbar-toggler border-warning border-opacity-50" type="button" data-bs-toggle="offcanvas" data-bs-target="#primaryNav"
+                        aria-controls="primaryNav" aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
                     </button>
                 </div>
 
-                <div class="collapse navbar-collapse order-xl-2" id="primaryNav">
-                    <ul class="navbar-nav me-xl-auto mb-2 mb-xl-0 gap-xl-1">
-                        <?php foreach ($navLinks as $link): ?>
-                        <?php $isActive = ($currentMenu === $link['key']); ?>
-                        <li class="nav-item">
-                            <a class="nav-link<?= $isActive ? ' active' : '' ?>"
-                                href="<?= htmlspecialchars($link['url'], ENT_QUOTES, 'UTF-8') ?>"
-                                <?= $isActive ? 'aria-current="page"' : '' ?>>
-                                <?= htmlspecialchars($link['label'], ENT_QUOTES, 'UTF-8') ?>
-                            </a>
-                        </li>
-                        <?php endforeach; ?>
-                    </ul>
+                <div class="offcanvas-xl offcanvas-start order-xl-2 flex-grow-1 mts-mobile-offcanvas" tabindex="-1" id="primaryNav" aria-labelledby="primaryNavLabel">
+                    <div class="offcanvas-header border-bottom border-warning border-opacity-25">
+                        <a class="navbar-brand py-0" href="index.php" id="primaryNavLabel">
+                            <?php if ($hasLogoFile): ?>
+                                <img
+                                    src="assets/image/logo/mahadev-logo.png"
+                                    alt="<?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?> logo"
+                                    class="mobile-nav-logo-img"
+                                >
+                            <?php else: ?>
+                                <span class="fw-bold text-white"><?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?></span>
+                            <?php endif; ?>
+                        </a>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#primaryNav" aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body align-items-xl-center">
+                        <ul class="navbar-nav me-xl-auto mb-3 mb-xl-0 gap-xl-1 w-100">
+                            <?php
+                            $intlDropdownPackages = array_filter($tourPackages ?? [], static fn($p) => ($p['category'] ?? '') === 'International');
+                            $domDropdownPackages = array_filter($tourPackages ?? [], static fn($p) => ($p['category'] ?? '') === 'Domestic');
+                            ?>
+                            <?php foreach ($navLinks as $link): ?>
+                                <?php $isActive = ($currentMenu === $link['key']); ?>
+
+                                <?php if ($link['key'] === 'tour-packages'): ?>
+                                    <li class="nav-item dropdown mts-dropdown">
+                                        <a class="nav-link dropdown-toggle d-flex align-items-center justify-content-between<?= $isActive ? ' active' : '' ?>"
+                                            href="<?= htmlspecialchars($link['url'], ENT_QUOTES, 'UTF-8') ?>"
+                                            id="navTourPackages" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"
+                                            <?= $isActive ? 'aria-current="page"' : '' ?>>
+                                            <span><?= htmlspecialchars($link['label'], ENT_QUOTES, 'UTF-8') ?></span>
+                                            <i class="bi bi-chevron-down mts-dd-chevron ms-1" aria-hidden="true"></i>
+                                        </a>
+                                        <ul class="dropdown-menu mts-dropdown-menu" aria-labelledby="navTourPackages">
+                                            <li class="mts-submenu-parent">
+                                                <a class="dropdown-item d-flex justify-content-between align-items-center" href="tour-packages.php?category=International">
+                                                    <span>International Tour Packages</span>
+                                                    <i class="bi bi-chevron-right small ms-2" aria-hidden="true"></i>
+                                                </a>
+                                                <ul class="dropdown-menu mts-submenu">
+                                                    <?php foreach ($intlDropdownPackages as $pkg): ?>
+                                                        <li>
+                                                            <a class="dropdown-item" href="tour-package.php?slug=<?= urlencode($pkg['slug']) ?>">
+                                                                <?= htmlspecialchars($pkg['name'], ENT_QUOTES, 'UTF-8') ?>
+                                                            </a>
+                                                        </li>
+                                                    <?php endforeach; ?>
+                                                </ul>
+                                            </li>
+                                            <li class="mts-submenu-parent">
+                                                <a class="dropdown-item d-flex justify-content-between align-items-center" href="tour-packages.php?category=Domestic">
+                                                    <span>Domestic Tour Packages</span>
+                                                    <i class="bi bi-chevron-right small ms-2" aria-hidden="true"></i>
+                                                </a>
+                                                <ul class="dropdown-menu mts-submenu">
+                                                    <?php foreach ($domDropdownPackages as $pkg): ?>
+                                                        <li>
+                                                            <a class="dropdown-item" href="tour-package.php?slug=<?= urlencode($pkg['slug']) ?>">
+                                                                <?= htmlspecialchars($pkg['name'], ENT_QUOTES, 'UTF-8') ?>
+                                                            </a>
+                                                        </li>
+                                                    <?php endforeach; ?>
+                                                </ul>
+                                            </li>
+                                            <li><hr class="dropdown-divider my-1"></li>
+                                            <li>
+                                                <a class="dropdown-item fw-semibold text-navy" href="tour-packages.php">
+                                                    All Tour Packages
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                <?php elseif ($link['key'] === 'air-ticketing'): ?>
+                                    <li class="nav-item dropdown mts-dropdown">
+                                        <a class="nav-link dropdown-toggle d-flex align-items-center justify-content-between<?= $isActive ? ' active' : '' ?>"
+                                            href="<?= htmlspecialchars($link['url'], ENT_QUOTES, 'UTF-8') ?>"
+                                            id="navAirTicketing" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"
+                                            <?= $isActive ? 'aria-current="page"' : '' ?>>
+                                            <span><?= htmlspecialchars($link['label'], ENT_QUOTES, 'UTF-8') ?></span>
+                                            <i class="bi bi-chevron-down mts-dd-chevron ms-1" aria-hidden="true"></i>
+                                        </a>
+                                        <ul class="dropdown-menu mts-dropdown-menu" aria-labelledby="navAirTicketing">
+                                            <li>
+                                                <a class="dropdown-item" href="domestic-flight-tickets.php">Domestic Flight Tickets</a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="international-flight-tickets.php">International Flight Tickets</a>
+                                            </li>
+                                            <li><hr class="dropdown-divider my-1"></li>
+                                            <li>
+                                                <a class="dropdown-item fw-semibold text-navy" href="air-ticketing.php">All Air Ticketing Services</a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                <?php else: ?>
+                                    <li class="nav-item">
+                                        <a class="nav-link<?= $isActive ? ' active' : '' ?>"
+                                            href="<?= htmlspecialchars($link['url'], ENT_QUOTES, 'UTF-8') ?>"
+                                            <?= $isActive ? 'aria-current="page"' : '' ?>>
+                                            <?= htmlspecialchars($link['label'], ENT_QUOTES, 'UTF-8') ?>
+                                        </a>
+                                    </li>
+                                <?php endif; ?>
+                            <?php endforeach; ?>
+                        </ul>
+
+                        <div class="d-xl-none pt-3 border-top border-warning border-opacity-25">
+                            <button type="button" class="btn btn-saffron w-100 rounded-pill"
+                                data-bs-toggle="modal" data-bs-target="#enquiryModal" data-service="General Travel Enquiry">
+                                <i class="bi bi-chat-dots-fill me-1" aria-hidden="true"></i>Get a Quote
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </nav>

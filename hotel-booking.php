@@ -5,6 +5,15 @@ require_once __DIR__ . '/includes/data.php';
 $pageTitle = 'Hotel Booking Assistance | Mahadev Travel Services';
 $metaDescription = 'Get curated domestic and international hotel booking options tailored to your budget, location, and family needs from Mahadev Travel Services.';
 $activeMenu = 'hotel-booking';
+
+$hotelDestinations = [
+    ['city' => 'Dubai & Abu Dhabi', 'type' => 'International', 'notes' => 'City-centre business hotels, Marina stays, and family resorts near major attractions.'],
+    ['city' => 'Thailand (Bangkok & Phuket)', 'type' => 'International', 'notes' => 'Beachfront resorts in Phuket and centrally located hotels in Bangkok.'],
+    ['city' => 'Bali (Ubud & Seminyak)', 'type' => 'International', 'notes' => 'Private pool villas, Ubud retreats, and coastal resort stays.'],
+    ['city' => 'Singapore & Malaysia', 'type' => 'International', 'notes' => 'Well-connected stays near MRT stations and family-friendly districts.'],
+    ['city' => 'Kerala & Goa', 'type' => 'Domestic', 'notes' => 'Backwater houseboats, hill resorts in Munnar, and North/South Goa beach stays.'],
+    ['city' => 'Himachal, Kashmir & Rajasthan', 'type' => 'Domestic', 'notes' => 'Mountain cottages, Srinagar houseboats, and heritage palace-style hotels.'],
+];
 ?>
 <main id="main-content">
     <section class="page-banner">
@@ -68,6 +77,65 @@ $activeMenu = 'hotel-booking';
                         </ul>
                     </div>
                 </div>
+            </div>
+
+            <div class="rht-detail-card mt-5">
+                <h2 class="rht-detail-card-title">
+                    <i class="bi bi-house-heart" aria-hidden="true"></i>
+                    <span>Accommodation Options</span>
+                </h2>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="rht-option-box">
+                            <span class="rht-option-tier rht-tier-standard">Standard</span>
+                            <p class="small text-muted mb-0">3-Star comfortable hotels &amp; well-connected city stays.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="rht-option-box">
+                            <span class="rht-option-tier rht-tier-deluxe">Deluxe</span>
+                            <p class="small text-muted mb-0">4-Star hotels &amp; resorts with spacious rooms and breakfast.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="rht-option-box">
+                            <span class="rht-option-tier rht-tier-premium">Premium</span>
+                            <p class="small text-muted mb-0">5-Star luxury hotels, private villas, or signature resort stays.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-pad bg-white border-top border-bottom">
+        <div class="container">
+            <div class="mb-4">
+                <span class="section-eyebrow">Popular Stay Hubs</span>
+                <h2 class="fw-bold mb-1">Destinations We Arrange Stays For</h2>
+                <p class="text-muted mb-0">Choose a destination below to request tailored hotel options for your dates.</p>
+            </div>
+
+            <div class="row g-4">
+                <?php foreach ($hotelDestinations as $stay): ?>
+                    <div class="col-md-6 col-lg-4">
+                        <article class="mts-card h-100 p-4 d-flex flex-column">
+                            <span class="badge bg-navy align-self-start mb-2"><?= htmlspecialchars($stay['type'], ENT_QUOTES, 'UTF-8') ?></span>
+                            <h3 class="h5 fw-bold mb-2"><?= htmlspecialchars($stay['city'], ENT_QUOTES, 'UTF-8') ?></h3>
+                            <p class="text-muted small mb-4 flex-grow-1"><?= htmlspecialchars($stay['notes'], ENT_QUOTES, 'UTF-8') ?></p>
+                            <button
+                                type="button"
+                                class="btn btn-outline-navy btn-sm align-self-start"
+                                data-bs-toggle="modal"
+                                data-bs-target="#enquiryModal"
+                                data-service="Hotel Booking Assistance"
+                                data-destination="<?= htmlspecialchars($stay['city'], ENT_QUOTES, 'UTF-8') ?>"
+                            >
+                                Request Hotel Options
+                            </button>
+                        </article>
+                    </div>
+                <?php endforeach; ?>
             </div>
         </div>
     </section>

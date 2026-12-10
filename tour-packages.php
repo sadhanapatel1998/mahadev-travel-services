@@ -5,6 +5,15 @@ require_once __DIR__ . '/includes/data.php';
 $pageTitle = 'Tour Packages | Mahadev Travel Services';
 $metaDescription = 'Browse sample domestic and international tour packages from Mahadev Travel Services. Request a personalised quote for your preferred travel dates.';
 $activeMenu = 'tour-packages';
+
+$requestedCategory = isset($_GET['category']) ? trim((string)$_GET['category']) : 'All';
+if (!in_array($requestedCategory, ['All', 'Domestic', 'International'], true)) {
+    $requestedCategory = 'All';
+}
+
+$totalCount = count($tourPackages);
+$domesticCount = count(array_filter($tourPackages, static fn($p) => ($p['category'] ?? '') === 'Domestic'));
+$internationalCount = count(array_filter($tourPackages, static fn($p) => ($p['category'] ?? '') === 'International'));
 ?>
 <main id="main-content">
     <section class="page-banner">
@@ -16,7 +25,7 @@ $activeMenu = 'tour-packages';
                 </ol>
             </nav>
             <h1>Domestic &amp; International Tour Packages</h1>
-            <p class="lead">Explore sample holiday itineraries. Every package can be customised for your travel dates, group size, and hotel preference.</p>
+            <p class="lead">Explore <?= $totalCount ?> sample holiday itineraries across India and international destinations. Every package can be customised for your dates and group size.</p>
         </div>
     </section>
 
@@ -29,27 +38,58 @@ $activeMenu = 'tour-packages';
                 </div>
             </div>
 
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-                <div class="btn-group" role="group" aria-label="Filter tour packages by category">
-                    <button type="button" class="btn btn-navy" data-package-filter="All" aria-pressed="true">All Packages</button>
-                    <button type="button" class="btn btn-outline-navy" data-package-filter="Domestic" aria-pressed="false">Domestic</button>
-                    <button type="button" class="btn btn-outline-navy" data-package-filter="International" aria-pressed="false">International</button>
+            <div class="row g-3 align-items-center justify-content-between mb-4">
+                <div class="col-lg-auto">
+                    <div class="btn-group flex-wrap" role="group" aria-label="Filter tour packages by category">
+                        <button type="button" class="btn <?= $requestedCategory === 'All' ? 'btn-navy' : 'btn-outline-navy' ?>" data-package-filter="All" aria-pressed="<?= $requestedCategory === 'All' ? 'true' : 'false' ?>">
+                            All Packages (<?= $totalCount ?>)
+                        </button>
+                        <button type="button" class="btn <?= $requestedCategory === 'International' ? 'btn-navy' : 'btn-outline-navy' ?>" data-package-filter="International" aria-pressed="<?= $requestedCategory === 'International' ? 'true' : 'false' ?>">
+                            International (<?= $internationalCount ?>)
+                        </button>
+                        <button type="button" class="btn <?= $requestedCategory === 'Domestic' ? 'btn-navy' : 'btn-outline-navy' ?>" data-package-filter="Domestic" aria-pressed="<?= $requestedCategory === 'Domestic' ? 'true' : 'false' ?>">
+                            Domestic (<?= $domesticCount ?>)
+                        </button>
+                    </div>
                 </div>
 
-                <button
-                    type="button"
-                    class="btn btn-saffron"
-                    data-bs-toggle="modal"
-                    data-bs-target="#enquiryModal"
-                    data-service="Domestic and International Tour Packages"
-                >
-                    <i class="bi bi-chat-dots-fill me-1" aria-hidden="true"></i>Request Custom Package
-                </button>
+                <div class="col-md-6 col-lg-4">
+                    <label for="packageSearchInput" class="visually-hidden">Search tour packages</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="bi bi-search text-muted" aria-hidden="true"></i></span>
+                        <input
+                            type="search"
+                            id="packageSearchInput"
+                            class="form-control"
+                            placeholder="Search destination (e.g., Dubai, Paris, Goa)..."
+                        >
+                    </div>
+                </div>
+
+                <div class="col-lg-auto">
+                    <button
+                        type="button"
+                        class="btn btn-saffron w-100"
+                        data-bs-toggle="modal"
+                        data-bs-target="#enquiryModal"
+                        data-service="Domestic and International Tour Packages"
+                    >
+                        <i class="bi bi-chat-dots-fill me-1" aria-hidden="true"></i>Request Custom Package
+                    </button>
+                </div>
             </div>
 
-            <div class="row g-4">
+            <div class="row g-4" id="packagesGrid">
                 <?php foreach ($tourPackages as $pkg): ?>
-                    <div class="col-md-6 col-lg-4" data-package-category="<?= htmlspecialchars($pkg['category'], ENT_QUOTES, 'UTF-8') ?>">
+                    <?php
+                        $isHiddenInitial = ($requestedCategory !== 'All' && $pkg['category'] !== $requestedCategory);
+                        $searchText = strtolower($pkg['name'] . ' ' . $pkg['destination'] . ' ' . $pkg['category']);
+                    ?>
+                    <div
+                        class="col-md-6 col-lg-4<?= $isHiddenInitial ? ' d-none' : '' ?>"
+                        data-package-category="<?= htmlspecialchars($pkg['category'], ENT_QUOTES, 'UTF-8') ?>"
+                        data-package-search="<?= htmlspecialchars($searchText, ENT_QUOTES, 'UTF-8') ?>"
+                    >
                         <article class="mts-card h-100 d-flex flex-column">
                             <div class="package-card-media">
                                 <img

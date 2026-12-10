@@ -152,6 +152,33 @@ if ($selectedPackage === null) {
                             </div>
                         </div>
                     </div>
+
+                    <div class="rht-detail-card mt-4">
+                        <h2 class="rht-detail-card-title">
+                            <i class="bi bi-house-heart" aria-hidden="true"></i>
+                            <span>Accommodation Options</span>
+                        </h2>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="rht-option-box">
+                                    <span class="rht-option-tier rht-tier-standard">Standard</span>
+                                    <p class="small text-muted mb-0">3-Star comfortable hotels &amp; well-connected city stays.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="rht-option-box">
+                                    <span class="rht-option-tier rht-tier-deluxe">Deluxe</span>
+                                    <p class="small text-muted mb-0">4-Star hotels &amp; resorts with spacious rooms and breakfast.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="rht-option-box">
+                                    <span class="rht-option-tier rht-tier-premium">Premium</span>
+                                    <p class="small text-muted mb-0">5-Star luxury hotels, private villas, or signature resort stays.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="col-lg-4">
