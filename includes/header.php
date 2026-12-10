@@ -19,11 +19,6 @@ $hasLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png');
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($resolvedTitle, ENT_QUOTES, 'UTF-8') ?></title>
     <meta name="description" content="<?= htmlspecialchars($resolvedDescription, ENT_QUOTES, 'UTF-8') ?>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-        rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
         crossorigin="anonymous">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"
@@ -47,7 +42,7 @@ $hasLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png');
             <div class="container position-relative z-2">
                 <div class="row align-items-center g-2 g-lg-3">
                     <div
-                        class="col-12 col-lg-5 d-flex align-items-center justify-content-between justify-content-lg-start">
+                        class="col-12 col-xl-5 d-none d-xl-flex align-items-center justify-content-start">
                         <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none py-1"
                             href="index.php">
                             <?php if ($hasLogoFile): ?>
@@ -82,9 +77,9 @@ $hasLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png');
                         </svg>
                     </div>
 
-                    <div class="col-12 col-lg-7">
+                    <div class="col-12 col-xl-7">
                         <div
-                            class="header-contact-group d-flex flex-wrap align-items-center justify-content-start justify-content-lg-end gap-2 gap-xl-3">
+                            class="header-contact-group d-flex flex-wrap align-items-center justify-content-center justify-content-xl-end gap-2 gap-xl-3">
                             <?php if ($phone !== ''): ?>
                             <a href="tel:<?= htmlspecialchars(preg_replace('/\s+/', '', $phone), ENT_QUOTES, 'UTF-8') ?>"
                                 class="header-contact-pill text-decoration-none">
@@ -145,17 +140,27 @@ $hasLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png');
         </div>
 
         <!-- Bottom Bar: Navigation Links & Get a Quote CTA -->
-        <nav class="navbar navbar-expand-xl navbar-light bg-white header-nav-bar sticky-top"
+        <nav class="navbar navbar-expand-xl navbar-dark header-nav-bar sticky-top"
             aria-label="Primary Navigation">
             <div class="container">
-                <span class="navbar-text fw-bold text-navy d-xl-none">Menu</span>
+                <a class="navbar-brand d-xl-none py-0 me-2" href="index.php">
+                    <?php if ($hasLogoFile): ?>
+                        <img
+                            src="assets/image/logo/mahadev-logo.png"
+                            alt="<?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?> logo"
+                            class="mobile-nav-logo-img"
+                        >
+                    <?php else: ?>
+                        <span class="fw-bold text-white small"><?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?></span>
+                    <?php endif; ?>
+                </a>
 
                 <div class="d-flex align-items-center gap-2 order-xl-3 ms-auto ms-xl-0">
-                    <button type="button" class="btn btn-saffron rounded-pill px-3 px-lg-4 btn-quote-nav"
+                    <button type="button" class="btn btn-saffron rounded-pill btn-quote-nav"
                         data-bs-toggle="modal" data-bs-target="#enquiryModal" data-service="General Travel Enquiry">
                         <i class="bi bi-chat-dots-fill me-1" aria-hidden="true"></i>Get a Quote
                     </button>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNav"
+                    <button class="navbar-toggler border-warning border-opacity-50" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNav"
                         aria-controls="primaryNav" aria-expanded="false" aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
                     </button>
