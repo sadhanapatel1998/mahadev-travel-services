@@ -42,7 +42,7 @@ $hasLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png');
             <div class="container position-relative z-2">
                 <div class="row align-items-center g-2 g-lg-3">
                     <div
-                        class="col-12 col-xl-5 d-none d-xl-flex align-items-center justify-content-start">
+                        class="col-12 col-xl-4 d-none d-xl-flex align-items-center justify-content-start">
                         <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none py-1"
                             href="index.php">
                             <?php if ($hasLogoFile): ?>
@@ -77,7 +77,7 @@ $hasLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png');
                         </svg>
                     </div>
 
-                    <div class="col-12 col-xl-7">
+                    <div class="col-12 col-xl-8">
                         <div
                             class="header-contact-group d-flex flex-wrap align-items-center justify-content-center justify-content-xl-end gap-2 gap-xl-3">
                             <?php if ($phone !== ''): ?>

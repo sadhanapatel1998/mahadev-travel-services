@@ -282,7 +282,7 @@
 
         // Assign varied default effects to key components across all pages if not explicitly set
         var autoGroups = [
-            { selector: '.mts-card', effects: ['zoom-in', 'fade-up', 'zoom-out'] },
+            { selector: '.mts-card, .service-showcase-card', effects: ['zoom-in', 'fade-up', 'zoom-out'] },
             { selector: '.visa-pill-card', effects: ['zoom-in'] },
             { selector: '.visa-country-row', effects: ['slide-left'] },
             { selector: '.itinerary-step', effects: ['slide-left'] },
@@ -325,13 +325,15 @@
     }
 
     /**
-     * Horizontal card slider controls (Prev / Next buttons).
+     * Horizontal card slider controls (Prev / Next buttons + smooth auto-slide).
      */
     function initHorizontalSliders() {
         var wrappers = document.querySelectorAll('[data-slider-wrapper]');
         if (!wrappers.length) {
             return;
         }
+
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         wrappers.forEach(function (wrapper) {
             var track = wrapper.querySelector('.mts-slider-track');
@@ -343,20 +345,66 @@
 
             var getStep = function () {
                 var firstSlide = track.querySelector('.mts-slider-slide');
-                return firstSlide ? firstSlide.getBoundingClientRect().width + 24 : 320;
+                return firstSlide ? firstSlide.getBoundingClientRect().width + 16 : 280;
             };
 
-            if (prevBtn) {
-                prevBtn.addEventListener('click', function () {
+            function slideNext() {
+                var maxScroll = track.scrollWidth - track.clientWidth;
+                if (maxScroll <= 2) {
+                    return;
+                }
+                if (track.scrollLeft >= maxScroll - 8) {
+                    track.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    track.scrollBy({ left: getStep(), behavior: 'smooth' });
+                }
+            }
+
+            function slidePrev() {
+                var maxScroll = track.scrollWidth - track.clientWidth;
+                if (track.scrollLeft <= 8) {
+                    track.scrollTo({ left: maxScroll, behavior: 'smooth' });
+                } else {
                     track.scrollBy({ left: -getStep(), behavior: 'smooth' });
-                });
+                }
+            }
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', slidePrev);
             }
 
             if (nextBtn) {
-                nextBtn.addEventListener('click', function () {
-                    track.scrollBy({ left: getStep(), behavior: 'smooth' });
-                });
+                nextBtn.addEventListener('click', slideNext);
             }
+
+            if (reducedMotion) {
+                return;
+            }
+
+            var autoTimer = null;
+
+            function startAutoSlide() {
+                if (autoTimer) {
+                    return;
+                }
+                autoTimer = setInterval(slideNext, 3200);
+            }
+
+            function stopAutoSlide() {
+                if (autoTimer) {
+                    clearInterval(autoTimer);
+                    autoTimer = null;
+                }
+            }
+
+            wrapper.addEventListener('mouseenter', stopAutoSlide);
+            wrapper.addEventListener('mouseleave', startAutoSlide);
+            wrapper.addEventListener('focusin', stopAutoSlide);
+            wrapper.addEventListener('focusout', startAutoSlide);
+            track.addEventListener('touchstart', stopAutoSlide, { passive: true });
+            track.addEventListener('touchend', startAutoSlide, { passive: true });
+
+            startAutoSlide();
         });
     }
 

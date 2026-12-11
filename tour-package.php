@@ -228,10 +228,10 @@ if ($selectedPackage === null) {
                     <h2 id="related-packages-heading" class="h3 fw-bold mb-0">Explore Other Tour Packages</h2>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                    <button type="button" class="btn btn-outline-navy btn-sm rounded-circle" data-slider-prev aria-label="Previous packages">
+                    <button type="button" class="btn btn-outline-navy btn-sm btn-slider-circle" data-slider-prev aria-label="Previous packages">
                         <i class="bi bi-chevron-left" aria-hidden="true"></i>
                     </button>
-                    <button type="button" class="btn btn-outline-navy btn-sm rounded-circle" data-slider-next aria-label="Next packages">
+                    <button type="button" class="btn btn-outline-navy btn-sm btn-slider-circle" data-slider-next aria-label="Next packages">
                         <i class="bi bi-chevron-right" aria-hidden="true"></i>
                     </button>
                 </div>
