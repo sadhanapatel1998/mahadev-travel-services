@@ -345,7 +345,12 @@
 
             var getStep = function () {
                 var firstSlide = track.querySelector('.mts-slider-slide');
-                return firstSlide ? firstSlide.getBoundingClientRect().width + 16 : 280;
+                if (!firstSlide) {
+                    return 280;
+                }
+                var trackStyles = window.getComputedStyle(track);
+                var gap = parseFloat(trackStyles.columnGap || trackStyles.gap) || 16;
+                return firstSlide.getBoundingClientRect().width + gap;
             };
 
             function slideNext() {

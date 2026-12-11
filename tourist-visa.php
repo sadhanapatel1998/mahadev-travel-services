@@ -72,7 +72,7 @@ $activeMenu = 'tourist-visa';
                                 <div class="visa-country-row">
                                     <div class="d-flex align-items-center gap-3">
                                         <img
-                                            src="https://flagcdn.com/w80/<?= htmlspecialchars($country['flag_code'], ENT_QUOTES, 'UTF-8') ?>.png"
+                                            src="<?= htmlspecialchars($country['flag_image'], ENT_QUOTES, 'UTF-8') ?>"
                                             alt="<?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?> flag"
                                             class="visa-flag-img"
                                             loading="lazy"
@@ -126,7 +126,7 @@ $activeMenu = 'tourist-visa';
                         <article class="mts-card h-100 p-4 d-flex flex-column">
                             <div class="d-flex align-items-center gap-3 mb-3">
                                 <img
-                                    src="https://flagcdn.com/w80/<?= htmlspecialchars($country['flag_code'], ENT_QUOTES, 'UTF-8') ?>.png"
+                                    src="<?= htmlspecialchars($country['flag_image'], ENT_QUOTES, 'UTF-8') ?>"
                                     alt="<?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?> flag"
                                     class="visa-flag-img"
                                     loading="lazy"

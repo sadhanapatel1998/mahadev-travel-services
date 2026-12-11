@@ -27,21 +27,6 @@ $popularFlightRoutes = [
     ['route' => 'Chennai → Singapore', 'type' => 'International'],
 ];
 
-$popularIndiaDestinations = [
-    ['name' => 'Rajasthan', 'slug' => 'rajasthan-heritage-tour', 'image' => 'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=400&q=80'],
-    ['name' => 'Andaman & Nicobar', 'slug' => '', 'image' => 'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=400&q=80'],
-    ['name' => 'Leh Ladakh', 'slug' => '', 'image' => 'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=400&q=80'],
-    ['name' => 'Madhya Pradesh', 'slug' => '', 'image' => 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=400&q=80'],
-    ['name' => 'Gujarat', 'slug' => '', 'image' => 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=400&q=80'],
-    ['name' => 'Himachal Pradesh', 'slug' => 'himachal-scenic-retreat', 'image' => 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=400&q=80'],
-    ['name' => 'Karnataka', 'slug' => '', 'image' => 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80'],
-    ['name' => 'Goa', 'slug' => 'goa-beach-holiday', 'image' => 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=400&q=80'],
-    ['name' => 'Kashmir', 'slug' => 'kashmir-valley-paradise', 'image' => 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=400&q=80'],
-    ['name' => 'Kerala', 'slug' => 'kerala-backwaters-escape', 'image' => 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=400&q=80'],
-    ['name' => 'Uttarakhand', 'slug' => '', 'image' => 'https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=400&q=80'],
-    ['name' => 'Uttar Pradesh', 'slug' => '', 'image' => 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=400&q=80'],
-    ['name' => 'Maharashtra', 'slug' => '', 'image' => 'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=400&q=80'],
-];
 
 $heroSlides = [
     [
@@ -144,46 +129,67 @@ $heroSlides = [
     <!-- Five Dedicated Travel Services -->
     <section class="section-pad" aria-labelledby="services-heading">
         <div class="container">
-            <div class="text-center mb-5">
-                <span class="eyebrow-lined">Five Dedicated Travel Services</span>
-                <h1 id="services-heading" class="h2 fw-bold mb-2">Complete Travel Solutions in One Place</h1>
-                <p class="text-muted mx-auto" style="max-width: 42rem;">
-                    From visas and flights to hotels and tour packages, we take care of every detail of your journey.
-                </p>
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+                <div>
+                    <span class="eyebrow-left mb-1">Five Dedicated Travel Services</span>
+                    <h1 id="services-heading" class="h2 fw-bold mb-1">Complete Travel Solutions in One Place</h1>
+                    <p class="text-muted mb-0">
+                        From visas and flights to hotels and tour packages, we take care of every detail of your journey.
+                    </p>
+                </div>
+                <div class="flex-shrink-0">
+                    <button type="button" class="btn btn-saffron rounded-pill px-4" data-bs-toggle="modal"
+                        data-bs-target="#enquiryModal" data-service="General Travel Enquiry">
+                        Get a Quote <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                    </button>
+                </div>
             </div>
 
             <?php
             $serviceCoverPhotos = [
-                'tourist-visa'        => 'assets/image/service/visa.jpg',
-                'air-ticketing'       => 'assets/image/service/flight.jpg',
-                'hotel-booking'       => 'assets/image/service/hotels.jpg',
-                'tour-packages'       => 'assets/image/service/tour-packages.jpg',
+                'tourist-visa' => 'assets/image/service/visa.jpg',
+                'air-ticketing' => 'assets/image/service/flight.jpg',
+                'hotel-booking' => 'assets/image/service/hotels.jpg',
+                'tour-packages' => 'assets/image/service/tour-packages.jpg',
                 'passport-assistance' => 'assets/image/service/passport.jpg',
             ];
             ?>
-            
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-3 justify-content-center">
-                <?php foreach (array_values($services) as $idx => $service): ?>
-                <?php $coverUrl = $serviceCoverPhotos[$service['id']] ?? 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=700&q=80'; ?>
-                <div class="col service-card-col">
-                    <a href="<?= htmlspecialchars($service['url'], ENT_QUOTES, 'UTF-8') ?>"
-                        class="service-showcase-card text-decoration-none d-flex flex-column h-100"
-                        data-aos-anim="fade-up">
-                        <div class="service-showcase-media">
-                            <img src="<?= htmlspecialchars($coverUrl, ENT_QUOTES, 'UTF-8') ?>"
-                                alt="<?= htmlspecialchars($service['title'], ENT_QUOTES, 'UTF-8') ?>"
-                                class="service-showcase-img" loading="lazy">
-                        </div>
-                        <div
-                            class="service-showcase-footer flex-grow-1 d-flex flex-column align-items-center justify-content-center">
-                            <h2 class="service-showcase-title mb-0">
-                                <?= htmlspecialchars($service['title'], ENT_QUOTES, 'UTF-8') ?>
-                            </h2>
-                            <span class="service-showcase-bar" aria-hidden="true"></span>
-                        </div>
-                    </a>
+
+            <div data-slider-wrapper>
+                <div class="services-responsive-track mts-slider-track">
+                    <?php foreach (array_values($services) as $idx => $service): ?>
+                    <?php $coverUrl = $serviceCoverPhotos[$service['id']] ?? 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=700&q=80'; ?>
+                    <div class="service-card-col mts-slider-slide">
+                        <a href="<?= htmlspecialchars($service['url'], ENT_QUOTES, 'UTF-8') ?>"
+                            class="service-showcase-card text-decoration-none d-flex flex-column h-100"
+                            data-aos-anim="fade-up">
+                            <div class="service-showcase-media">
+                                <img src="<?= htmlspecialchars($coverUrl, ENT_QUOTES, 'UTF-8') ?>"
+                                    alt="<?= htmlspecialchars($service['title'], ENT_QUOTES, 'UTF-8') ?>"
+                                    class="service-showcase-img" loading="lazy"><span class="service-arch-badge" aria-hidden="true">0<?= $idx + 1 ?></span>
+                            </div>
+                            <div
+                                class="service-showcase-footer flex-grow-1 d-flex align-items-center justify-content-between gap-2">
+                                <h2 class="service-showcase-title mb-0">
+                                    <?= htmlspecialchars($service['title'], ENT_QUOTES, 'UTF-8') ?>
+                                </h2>
+                                <span class="service-arch-arrow flex-shrink-0" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
+                            </div>
+                        </a>
+                    </div>
+                    <?php endforeach; ?>
                 </div>
-                <?php endforeach; ?>
+
+                <div class="d-flex d-lg-none justify-content-center align-items-center gap-2 mt-3">
+                    <button type="button" class="btn btn-outline-navy btn-slider-circle" data-slider-prev
+                        aria-label="Previous travel service">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="btn btn-outline-navy btn-slider-circle" data-slider-next
+                        aria-label="Next travel service">
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
             </div>
         </div>
     </section>
@@ -286,28 +292,32 @@ $heroSlides = [
         </div>
     </section>
 
-    <!-- International Tour Packages Slider + Directory -->
-    <section class="section-pad bg-ivory" aria-labelledby="featured-packages-heading" data-slider-wrapper>
-        <div class="container">
+    <!-- International Tour Packages Slider (Dark Bg + Image + Overlay) -->
+    <section class="section-pad intl-dark-section" aria-labelledby="featured-packages-heading" data-slider-wrapper>
+        <img src="<?= htmlspecialchars(mts_asset_image('assets/image/packages/international/dubai-tour-package.jpg', 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=80'), ENT_QUOTES, 'UTF-8') ?>"
+            alt="" class="intl-dark-bg-img" aria-hidden="true" loading="lazy">
+        <div class="intl-dark-overlay" aria-hidden="true"></div>
+        <div class="container position-relative z-2">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
                 <div>
-                    <span class="eyebrow-left mb-1">International Tour Packages</span>
-                    <h2 id="featured-packages-heading" class="fw-bold mb-1">Explore International Tour Packages</h2>
-                    <p class="text-muted mb-0">
+                    <span class="eyebrow-left eyebrow-left-light mb-1">International Tour Packages</span>
+                    <h2 id="featured-packages-heading" class="fw-bold text-white mb-1">Explore International Tour
+                        Packages</h2>
+                    <p class="text-white-50 mb-0">
                         Curated sample international itineraries across Dubai, Thailand, Bali, Europe, Singapore, and
                         beyond.
                     </p>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                    <button type="button" class="btn btn-outline-navy btn-sm btn-slider-circle" data-slider-prev
+                    <button type="button" class="btn btn-outline-light btn-sm btn-slider-circle" data-slider-prev
                         aria-label="Previous packages">
                         <i class="bi bi-chevron-left" aria-hidden="true"></i>
                     </button>
-                    <button type="button" class="btn btn-outline-navy btn-sm btn-slider-circle" data-slider-next
+                    <button type="button" class="btn btn-outline-light btn-sm btn-slider-circle" data-slider-next
                         aria-label="Next packages">
                         <i class="bi bi-chevron-right" aria-hidden="true"></i>
                     </button>
-                    <a href="tour-packages.php?category=International" class="btn btn-navy btn-sm ms-1">
+                    <a href="tour-packages.php?category=International" class="btn btn-saffron btn-sm ms-1">
                         View All <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
                     </a>
                 </div>
@@ -364,14 +374,16 @@ $heroSlides = [
             <div class="row g-4">
                 <div class="col-lg-6">
                     <div class="mts-card pkg-dir-card h-100 bg-white overflow-hidden">
-                        <div class="pkg-dir-header pkg-dir-header-intl d-flex justify-content-between align-items-center gap-2">
+                        <div
+                            class="pkg-dir-header pkg-dir-header-intl d-flex justify-content-between align-items-center gap-2">
                             <h3 class="h5 fw-bold text-white mb-0 d-flex align-items-center gap-2">
                                 <span class="pkg-dir-icon pkg-dir-icon-intl" aria-hidden="true">
                                     <i class="bi bi-globe-americas"></i>
                                 </span>
                                 <span>International Tour Packages</span>
                             </h3>
-                            <a href="tour-packages.php?category=International" class="btn btn-saffron btn-sm rounded-pill flex-shrink-0">
+                            <a href="tour-packages.php?category=International"
+                                class="btn btn-saffron btn-sm rounded-pill flex-shrink-0">
                                 View All <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
                             </a>
                         </div>
@@ -391,7 +403,8 @@ $heroSlides = [
                                     <div class="pkg-mini-meta d-flex flex-wrap align-items-center gap-2">
                                         <span class="pkg-mini-badge"><i class="bi bi-clock me-1"
                                                 aria-hidden="true"></i><?= htmlspecialchars($pkg['duration'], ENT_QUOTES, 'UTF-8') ?></span>
-                                        <span class="text-truncate"><i class="bi bi-geo-alt-fill me-1 text-saffron-hover"
+                                        <span class="text-truncate"><i
+                                                class="bi bi-geo-alt-fill me-1 text-saffron-hover"
                                                 aria-hidden="true"></i><?= htmlspecialchars($pkg['destination'], ENT_QUOTES, 'UTF-8') ?></span>
                                     </div>
                                 </div>
@@ -406,14 +419,16 @@ $heroSlides = [
 
                 <div class="col-lg-6">
                     <div class="mts-card pkg-dir-card h-100 bg-white overflow-hidden">
-                        <div class="pkg-dir-header pkg-dir-header-dom d-flex justify-content-between align-items-center gap-2">
+                        <div
+                            class="pkg-dir-header pkg-dir-header-dom d-flex justify-content-between align-items-center gap-2">
                             <h3 class="h5 fw-bold mb-0 d-flex align-items-center gap-2">
                                 <span class="pkg-dir-icon pkg-dir-icon-dom" aria-hidden="true">
                                     <i class="bi bi-bank"></i>
                                 </span>
                                 <span>Domestic Tour Packages</span>
                             </h3>
-                            <a href="tour-packages.php?category=Domestic" class="btn btn-navy btn-sm rounded-pill flex-shrink-0">
+                            <a href="tour-packages.php?category=Domestic"
+                                class="btn btn-navy btn-sm rounded-pill flex-shrink-0">
                                 View All <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
                             </a>
                         </div>
@@ -433,7 +448,8 @@ $heroSlides = [
                                     <div class="pkg-mini-meta d-flex flex-wrap align-items-center gap-2">
                                         <span class="pkg-mini-badge"><i class="bi bi-clock me-1"
                                                 aria-hidden="true"></i><?= htmlspecialchars($pkg['duration'], ENT_QUOTES, 'UTF-8') ?></span>
-                                        <span class="text-truncate"><i class="bi bi-geo-alt-fill me-1 text-saffron-hover"
+                                        <span class="text-truncate"><i
+                                                class="bi bi-geo-alt-fill me-1 text-saffron-hover"
                                                 aria-hidden="true"></i><?= htmlspecialchars($pkg['destination'], ENT_QUOTES, 'UTF-8') ?></span>
                                     </div>
                                 </div>
@@ -450,66 +466,184 @@ $heroSlides = [
     </section>
 
 
-    <!-- Explore Tourist Visa Destinations -->
-    <section class="section-pad bg-sand-tint" aria-labelledby="visa-strip-heading">
-        <div class="container text-center">
-            <span class="eyebrow-lined">Explore Tourist Visa Destinations</span>
-            <h2 id="visa-strip-heading" class="fw-bold mb-1">Explore Tourist Visa Destinations</h2>
-            <p class="text-muted mb-4">Get clear visa checklist guidance for popular international travel destinations.
-            </p>
+    <!-- Explore Tourist Visa Destinations (Package Countries Continuous Marquee) -->
+    <?php
+    $packageCountriesMarquee = [
+        ['name' => 'Dubai (UAE)', 'flag_code' => 'ae'],
+        ['name' => 'Thailand', 'flag_code' => 'th'],
+        ['name' => 'Indonesia (Bali)', 'flag_code' => 'id'],
+        ['name' => 'Bhutan', 'flag_code' => 'bt'],
+        ['name' => 'France (Paris)', 'flag_code' => 'fr'],
+        ['name' => 'United Kingdom', 'flag_code' => 'gb'],
+        ['name' => 'Italy', 'flag_code' => 'it'],
+        ['name' => 'Germany', 'flag_code' => 'de'],
+        ['name' => 'Mauritius', 'flag_code' => 'mu'],
+        ['name' => 'Vietnam', 'flag_code' => 'vn'],
+        ['name' => 'China', 'flag_code' => 'cn'],
+        ['name' => 'Singapore', 'flag_code' => 'sg'],
+    ]; 
+    ?>
 
-            <div class="visa-flags-strip">
-                <?php foreach ($touristVisaCountries as $country): ?>
-                <button type="button" class="visa-flag-tile" data-bs-toggle="modal" data-bs-target="#enquiryModal"
-                    data-service="Tourist Visa Assistance"
-                    data-destination="<?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?>">
-                    <img src="https://flagcdn.com/w80/<?= htmlspecialchars($country['flag_code'], ENT_QUOTES, 'UTF-8') ?>.png"
-                        alt="<?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?> flag" class="visa-tile-flag"
-                        loading="lazy">
-                    <span class="visa-tile-name"><?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?></span>
-                </button>
+    <section class="section-pad visa-gold-section" aria-labelledby="visa-strip-heading">
+        <img src="<?= htmlspecialchars(mts_asset_image('assets/image/hero/tajmahal-image.jpg', 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1600&q=80'), ENT_QUOTES, 'UTF-8') ?>"
+            alt="" class="visa-gold-bg-img" aria-hidden="true" loading="lazy">
+        <div class="visa-gold-overlay" aria-hidden="true"></div>
+        <div class="container text-center mb-4 position-relative z-2">
+            <span class="eyebrow-lined eyebrow-lined-light">Explore Tourist Visa Destinations</span>
+            <h2 id="visa-strip-heading" class="fw-bold text-white mb-1">Explore Tourist Visa Destinations</h2>
+            <p class="text-white-50 mb-0">Get clear visa checklist guidance for the international destinations in our
+                tour
+                packages.</p>
+        </div>
+
+        <div class="container position-relative z-2">
+            <div class="visa-marquee-wrapper">
+                <div class="visa-marquee-track">
+                    <div class="visa-marquee-group">
+                        <?php foreach ($packageCountriesMarquee as $country): ?>
+                        <?php $flagSrc = mts_asset_image('assets/image/flags/' . $country['flag_code'] . '.png', 'https://flagcdn.com/w80/' . $country['flag_code'] . '.png'); ?>
+                        <button type="button" class="visa-flag-tile" data-bs-toggle="modal"
+                            data-bs-target="#enquiryModal" data-service="Tourist Visa Assistance"
+                            data-destination="<?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?>">
+                            <img src="<?= htmlspecialchars($flagSrc, ENT_QUOTES, 'UTF-8') ?>"
+                                alt="<?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?> flag"
+                                class="visa-tile-flag" loading="lazy">
+                            <span
+                                class="visa-tile-name"><?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?></span>
+                        </button>
+                        <?php endforeach; ?>
+                    </div>
+                    <div class="visa-marquee-group" aria-hidden="true">
+                        <?php foreach ($packageCountriesMarquee as $country): ?>
+                        <?php $flagSrc = mts_asset_image('assets/image/flags/' . $country['flag_code'] . '.png', 'https://flagcdn.com/w80/' . $country['flag_code'] . '.png'); ?>
+                        <button type="button" class="visa-flag-tile" tabindex="-1" data-bs-toggle="modal"
+                            data-bs-target="#enquiryModal" data-service="Tourist Visa Assistance"
+                            data-destination="<?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?>">
+                            <img src="<?= htmlspecialchars($flagSrc, ENT_QUOTES, 'UTF-8') ?>" alt=""
+                                class="visa-tile-flag" loading="lazy">
+                            <span
+                                class="visa-tile-name"><?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?></span>
+                        </button>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Traveller Testimonials Slider (4 Cards on Large Screens) -->
+    <section class="section-pad bg-ivory pb-0" aria-labelledby="testimonials-heading" data-slider-wrapper>
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+                <div>
+                    <span class="eyebrow-left mb-1">Traveller Stories</span>
+                    <h2 id="testimonials-heading" class="fw-bold mb-1">What Our Travellers Say</h2>
+                    <p class="text-muted mb-0">
+                        Sample feedback from travellers we have assisted with visas, flights, hotels, and holiday
+                        packages.
+                    </p>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-outline-navy btn-sm btn-slider-circle" data-slider-prev
+                        aria-label="Previous testimonials">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="btn btn-outline-navy btn-sm btn-slider-circle" data-slider-next
+                        aria-label="Next testimonials">
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mts-slider-track testimonial-slider-track">
+                <?php foreach ($testimonials as $item): ?>
+                <div class="mts-slider-slide testimonial-slide">
+                    <article class="mts-card testimonial-postcard h-100 d-flex flex-column">
+                        <div class="testimonial-card-top">
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="testimonial-avatar-ring" aria-hidden="true">
+                                    <?= htmlspecialchars($item['initials'], ENT_QUOTES, 'UTF-8') ?>
+                                </span>
+                                <div class="min-w-0">
+                                    <div class="testimonial-author-name text-truncate">
+                                        <?= htmlspecialchars($item['name'], ENT_QUOTES, 'UTF-8') ?>
+                                    </div>
+                                    <span class="testimonial-service-pill text-truncate">
+                                        <i class="bi bi-compass me-1"
+                                            aria-hidden="true"></i><?= htmlspecialchars($item['service'], ENT_QUOTES, 'UTF-8') ?>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="testimonial-card-body p-4 d-flex flex-column flex-grow-1 position-relative">
+                            <span class="testimonial-watermark-quote" aria-hidden="true">&ldquo;</span>
+                            <p class="testimonial-quote-text mb-4 flex-grow-1 position-relative z-1">
+                                <?= htmlspecialchars($item['quote'], ENT_QUOTES, 'UTF-8') ?>
+                            </p>
+
+                            <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                                <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                </div>
+                                <span class="small fw-semibold text-muted" style="font-size: 0.72rem;">Sample
+                                    Review</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
                 <?php endforeach; ?>
             </div>
         </div>
     </section>
 
-    <!-- Full-Width Navy Quote CTA Banner -->
-    <section class="cta-banner-section" aria-labelledby="home-enquiry-heading">
-        <div class="container py-5 position-relative z-2">
-            <div class="row align-items-center g-4">
-                <div class="col-lg-5 d-none d-lg-block">
-                    <svg class="cta-flight-svg" viewBox="0 0 320 120" fill="none" aria-hidden="true"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path d="M18 98 C95 72, 175 112, 265 44" stroke="#e8c76b" stroke-width="1.8"
-                            stroke-dasharray="5 6" stroke-linecap="round" opacity="0.75" />
-                        <circle cx="268" cy="42" r="4" fill="#e8c76b" />
-                        <g transform="translate(150, 56) rotate(-14)">
-                            <path d="M0 -6 L24 0 L0 6 L5 0 Z" fill="#ffffff" opacity="0.9" />
-                            <path d="M7 -16 L13 0 L7 16 L10 0 Z" fill="#ffffff" opacity="0.9" />
-                        </g>
-                    </svg>
-                </div>
-                <div class="col-lg-7">
-                    <h2 id="home-enquiry-heading" class="h2 fw-bold text-white mb-2">
-                        Request a Personalised Quote<br>for Your Next Trip
-                    </h2>
-                    <p class="text-white-50 mb-4" style="max-width: 34rem;">
-                        Tell us your destination, travel dates, and requirements. Our team will get back to you with
-                        tailored options.
-                    </p>
-                    <div class="d-flex flex-wrap gap-3">
-                        <button type="button" class="btn btn-saffron" data-bs-toggle="modal"
-                            data-bs-target="#enquiryModal" data-service="General Travel Enquiry">
-                            Get a Quote <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
-                        </button>
-                        <a href="contact.php" class="btn btn-outline-light">
-                            Contact Us
-                        </a>
+    <!-- Contained Boarding-Pass Style Quote CTA Card -->
+    <section class="section-pad bg-ivory" aria-labelledby="home-enquiry-heading">
+        <div class="container">
+            <div class="cta-boarding-pass" data-aos-anim="zoom-in">
+                <div class="row g-0 align-items-stretch">
+                    <!-- Left Navy Pass Body -->
+                    <div class="col-lg-8 cta-pass-main p-4 p-md-5 d-flex flex-column justify-content-center">
+                        <div class="cta-pass-meta d-flex flex-wrap align-items-center gap-2 mb-3">
+                            <span class="cta-pass-tag">
+                                <i class="bi bi-airplane-fill me-1" aria-hidden="true"></i>Mahadev Travel Pass
+                            </span>
+                            <span class="cta-pass-route text-white-50 small">
+                                Visas &bull; Flights &bull; Hotels &bull; Tours &bull; Passports
+                            </span>
+                        </div>
+                        <h2 id="home-enquiry-heading" class="h2 fw-bold text-white mb-2">
+                            Request a Personalised Quote for Your Next Trip
+                        </h2>
+                        <p class="text-white-50 mb-0" style="max-width: 38rem;">
+                            Tell us your destination, travel dates, and requirements. Our team reviews every enquiry
+                            manually and follows up with tailored options.
+                        </p>
+                    </div>
+
+                    <!-- Right Gold Boarding-Stub Action Panel -->
+                    <div class="col-lg-4 cta-pass-stub p-4 p-md-5 d-flex flex-column justify-content-center">
+                        <span class="cta-stub-kicker mb-2">Direct Enquiry Desk</span>
+                        <p class="small text-navy fw-semibold mb-3">
+                            Review your travel details &amp; send directly on WhatsApp or via Contact form.
+                        </p>
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-navy btn-lg rounded-pill" data-bs-toggle="modal"
+                                data-bs-target="#enquiryModal" data-service="General Travel Enquiry">
+                                Get a Quote <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                            </button>
+                            <a href="contact.php" class="btn btn-outline-navy rounded-pill cta-btn-outline-lightbg">
+                                Contact Us
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="cta-gold-wave" aria-hidden="true"></div>
     </section>
 </main>
 <?php

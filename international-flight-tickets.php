@@ -53,7 +53,7 @@ $internationalRoutes = [
                 <div class="col-lg-9">
                     <div class="mts-card p-4 p-md-5 bg-white mb-4">
                         <img
-                            src="https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=1200&q=80"
+                            src="<?= htmlspecialchars(mts_asset_image('assets/image/flights/international-flights.jpg', 'https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=1200&q=80'), ENT_QUOTES, 'UTF-8') ?>"
                             alt="International passenger aircraft taking off at sunset"
                             class="package-detail-hero-img mb-4"
                         >

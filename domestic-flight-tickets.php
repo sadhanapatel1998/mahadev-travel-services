@@ -53,7 +53,7 @@ $domesticRoutes = [
                 <div class="col-lg-9">
                     <div class="mts-card p-4 p-md-5 bg-white mb-4">
                         <img
-                            src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80"
+                            src="<?= htmlspecialchars(mts_asset_image('assets/image/flights/domestic-flights.jpg', 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80'), ENT_QUOTES, 'UTF-8') ?>"
                             alt="Commercial passenger airplane wing above clouds during a domestic flight"
                             class="package-detail-hero-img mb-4"
                         >

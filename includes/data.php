@@ -126,6 +126,48 @@ $enquiryServiceOptions = [
     'General Travel Enquiry',
 ];
 
+/**
+ * Sample traveller testimonials (replace with verified client reviews before launch).
+ */
+$testimonials = [
+    [
+        'name'     => 'Rajesh Sharma',
+        'initials' => 'RS',
+        'service'  => 'Dubai Tour Package',
+        'quote'    => 'Smooth itinerary planning for our family trip to Dubai. Hotel options and airport transfers were clearly explained before we confirmed.',
+    ],
+    [
+        'name'     => 'Priya Verma',
+        'initials' => 'PV',
+        'service'  => 'Tourist Visa Assistance',
+        'quote'    => 'The document checklist for our Schengen visa was organised and easy to follow. Every question was answered patiently on WhatsApp.',
+    ],
+    [
+        'name'     => 'Amit Patel',
+        'initials' => 'AP',
+        'service'  => 'Kerala Holiday Package',
+        'quote'    => 'Great coordination for Munnar, Thekkady, and Alleppey houseboat stays. Everything matched what was discussed during enquiry.',
+    ],
+    [
+        'name'     => 'Neha Kapoor',
+        'initials' => 'NK',
+        'service'  => 'International Air Ticketing',
+        'quote'    => 'Helpful comparison of flight timings and baggage limits for our Singapore trip. Saved us a lot of time comparing options.',
+    ],
+    [
+        'name'     => 'Suresh Nair',
+        'initials' => 'SN',
+        'service'  => 'Passport Assistance',
+        'quote'    => 'Clear guidance on renewal paperwork and appointment preparation. Made the entire process straightforward and stress-free.',
+    ],
+    [
+        'name'     => 'Anjali Gupta',
+        'initials' => 'AG',
+        'service'  => 'Thailand Tour Package',
+        'quote'    => 'Loved how flexible the Phuket and Bangkok itinerary was. Our hotel preferences were taken into account right from the first call.',
+    ],
+];
+
 $touristVisaCountries = [
     [
         'name' => 'Canada',
@@ -197,7 +239,7 @@ $tourPackages = [
         'price_label' => 'Request a Quote',
         'is_sample' => true,
         'featured' => true,
-        'image' => 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80',
+        'image' => 'assets/image/International-package/dubai.jpg',
         'image_alt' => 'Dubai Marina waterfront and modern skyscrapers illuminated at sunset',
         'summary' => 'Sample 5-day itinerary covering Dubai Marina, Burj Khalifa observation deck, Desert Safari with BBQ dinner, and Abu Dhabi day excursion.',
         'inclusions' => [
@@ -251,7 +293,7 @@ $tourPackages = [
         'price_label' => 'Request a Quote',
         'is_sample' => true,
         'featured' => true,
-        'image' => 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80',
+        'image' => 'assets/image/domestic/kerala.jpg',
         'image_alt' => 'Traditional wooden houseboat cruising along palm-lined Kerala backwaters at golden hour',
         'summary' => 'Sample domestic getaway blending misty Munnar tea gardens, Periyar wildlife surroundings in Thekkady, and a serene Alleppey houseboat stay.',
         'inclusions' => [
@@ -307,7 +349,7 @@ $tourPackages = [
         'price_label' => 'Request a Quote',
         'is_sample' => true,
         'featured' => true,
-        'image' => 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1200&q=80',
+        'image' => 'assets/image/International-package/thailand.jpg',
         'image_alt' => 'Turquoise sea, limestone cliffs, and a traditional longtail boat in southern Thailand',
         'summary' => 'Sample Thailand holiday pairing Phuket beaches and Phi Phi Island excursions with Bangkok temples and vibrant city markets.',
         'inclusions' => [
@@ -364,7 +406,7 @@ $tourPackages = [
         'price_label' => 'Request a Quote',
         'is_sample' => true,
         'featured' => false,
-        'image' => 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80',
+        'image' => 'assets/image/domestic/himachal.jpg',
         'image_alt' => 'Snow-capped Himalayan peaks and pine valleys in Himachal Pradesh at sunrise',
         'summary' => 'Sample mountain circuit covering Shimla Mall Road, Kufri, Kullu Valley, Solang Valley, and Manali town.',
         'inclusions' => [
@@ -420,7 +462,7 @@ $tourPackages = [
         'price_label' => 'Request a Quote',
         'is_sample' => true,
         'featured' => false,
-        'image' => 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=80',
+        'image' => 'assets/image/International-package/bali.jpg',
         'image_alt' => 'Lush green terraced rice paddies and traditional Balinese temple gate in Ubud, Bali',
         'summary' => 'Sample Bali itinerary featuring Ubud rice terraces, Kintamani volcano views, Tanah Lot sunset, and Nusa Penida day trip options.',
         'inclusions' => [
@@ -476,7 +518,7 @@ $tourPackages = [
         'price_label' => 'Request a Quote',
         'is_sample' => true,
         'featured' => false,
-        'image' => 'https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=1200&q=80',
+        'image' => 'assets/image/International-package/indonesia.jpg',
         'image_alt' => 'Scenic volcanic landscape and lush greenery in Indonesia',
         'summary' => 'Sample Indonesia tour exploring Yogyakarta heritage temples, scenic volcano viewpoints, and coastal relaxation.',
         'inclusions' => [
@@ -508,7 +550,7 @@ $tourPackages = [
         'price_label' => 'Request a Quote',
         'is_sample' => true,
         'featured' => false,
-        'image' => 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80',
+        'image' => 'assets/image/International-package/bhutan.jpg',
         'image_alt' => 'Himalayan monastery perched on mountain cliffs in Bhutan',
         'summary' => 'Sample Bhutan journey covering Thimphu dzongs, Dochula Pass, Punakha valley, and Paro Taktsang viewpoint.',
         'inclusions' => [
@@ -539,7 +581,7 @@ $tourPackages = [
         'price_label' => 'Request a Quote',
         'is_sample' => true,
         'featured' => false,
-        'image' => 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=80',
+        'image' => 'assets/image/International-package/paris.jpg',
         'image_alt' => 'Eiffel Tower and Parisian boulevards at golden hour',
         'summary' => 'Sample Paris itinerary featuring Eiffel Tower, Seine River cruise, Louvre district, and Versailles day trip option.',
         'inclusions' => [
@@ -569,7 +611,7 @@ $tourPackages = [
         'price_label' => 'Request a Quote',
         'is_sample' => true,
         'featured' => false,
-        'image' => 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=80',
+        'image' => 'assets/image/International-package/london.jpg',
         'image_alt' => 'London Tower Bridge and River Thames skyline',
         'summary' => 'Sample London holiday covering Buckingham Palace, Tower Bridge, London Eye, and optional Windsor or Oxford excursion.',
         'inclusions' => [
@@ -598,7 +640,7 @@ $tourPackages = [
         'price_label' => 'Request a Quote',
         'is_sample' => true,
         'featured' => false,
-        'image' => 'https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?auto=format&fit=crop&w=1200&q=80',
+        'image' => 'assets/image/International-package/italy.jpg',
         'image_alt' => 'Historic Roman Colosseum and Italian architecture at sunset',
         'summary' => 'Sample Italian circuit linking ancient Rome, Renaissance Florence, and the canals of Venice.',
         'inclusions' => [
@@ -629,7 +671,7 @@ $tourPackages = [
         'price_label' => 'Request a Quote',
         'is_sample' => true,
         'featured' => false,
-        'image' => 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80',
+        'image' => 'assets/image/International-package/france.jpg',
         'image_alt' => 'Scenic Mediterranean coastline of the French Riviera in Nice',
         'summary' => 'Sample France itinerary combining Parisian boulevards with the Mediterranean coast of Nice and Monaco.',
         'inclusions' => [
@@ -659,7 +701,7 @@ $tourPackages = [
         'price_label' => 'Request a Quote',
         'is_sample' => true,
         'featured' => false,
-        'image' => 'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1200&q=80',
+        'image' => 'assets/image/International-package/germany.jpg',
         'image_alt' => 'Historic German town square and Bavarian architecture',
         'summary' => 'Sample Germany tour featuring Munich old town, Bavarian castle excursions, and vibrant Berlin landmarks.',
         'inclusions' => [
@@ -689,7 +731,7 @@ $tourPackages = [
         'price_label' => 'Request a Quote',
         'is_sample' => true,
         'featured' => false,
-        'image' => 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=1200&q=80',
+        'image' => 'assets/image/International-package/mauritius.jpg',
         'image_alt' => 'Turquoise lagoon and palm-fringed beach in Mauritius',
         'summary' => 'Sample Mauritius beach holiday with Île aux Cerfs island trip, North & South island tours, and resort relaxation.',
         'inclusions' => [
@@ -719,7 +761,7 @@ $tourPackages = [
         'price_label' => 'Request a Quote',
         'is_sample' => true,
         'featured' => false,
-        'image' => 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80',
+        'image' => 'assets/image/International-package/vietnam.jpg',
         'image_alt' => 'Limestone karsts and emerald water cruise in Ha Long Bay, Vietnam',
         'summary' => 'Sample Vietnam tour pairing Hanoi Old Quarter, Ha Long Bay cruise, and southern Cu Chi & Mekong highlights.',
         'inclusions' => [
@@ -749,7 +791,7 @@ $tourPackages = [
         'price_label' => 'Request a Quote',
         'is_sample' => true,
         'featured' => false,
-        'image' => 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1200&q=80',
+        'image' => 'assets/image/International-package/china.jpg',
         'image_alt' => 'The Great Wall of China winding across misty mountain ridges',
         'summary' => 'Sample China itinerary exploring the Great Wall, Forbidden City, bullet train travel, and Shanghai’s Bund skyline.',
         'inclusions' => [
@@ -779,7 +821,7 @@ $tourPackages = [
         'price_label' => 'Request a Quote',
         'is_sample' => true,
         'featured' => false,
-        'image' => 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1200&q=80',
+        'image' => 'assets/image/International-package/singapore.jpg',
         'image_alt' => 'Marina Bay Sands and Singapore waterfront skyline at twilight',
         'summary' => 'Sample Singapore family holiday covering Gardens by the Bay, Sentosa Island, Night Safari, and Universal Studios options.',
         'inclusions' => [
@@ -808,7 +850,7 @@ $tourPackages = [
         'price_label' => 'Request a Quote',
         'is_sample' => true,
         'featured' => false,
-        'image' => 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=80',
+        'image' => 'assets/image/domestic/goa.jpg',
         'image_alt' => 'Palm trees and golden sandy beach coastline in Goa, India',
         'summary' => 'Sample Goa holiday blending North Goa beaches and forts with South Goa’s serene coast and Old Goa churches.',
         'inclusions' => [
@@ -836,7 +878,7 @@ $tourPackages = [
         'price_label' => 'Request a Quote',
         'is_sample' => true,
         'featured' => false,
-        'image' => 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=80',
+        'image' => 'assets/image/domestic/kashmir.jpg',
         'image_alt' => 'Traditional wooden shikara boats on Dal Lake surrounded by mountains in Kashmir',
         'summary' => 'Sample Kashmir itinerary featuring Dal Lake shikara ride, Mughal Gardens, Gulmarg meadows, and Pahalgam valley.',
         'inclusions' => [
@@ -919,3 +961,38 @@ $tourPackages = [
         ],
     ],
 ];
+
+if (!function_exists('mts_asset_image')) {
+    /**
+     * Returns the local downloaded image path if it exists in assets/image/,
+     * otherwise falls back to the remote URL until download-images.php is run.
+     */
+    function mts_asset_image(string $localRelPath, string $remoteUrl): string
+    {
+        $fullPath = __DIR__ . '/../' . ltrim($localRelPath, '/');
+        if (is_file($fullPath) && filesize($fullPath) > 0) {
+            return $localRelPath;
+        }
+        return $remoteUrl;
+    }
+}
+
+foreach ($touristVisaCountries as &$visaCountry) {
+    $flagCode = $visaCountry['flag_code'];
+    $localFlagPath = 'assets/image/flags/' . $flagCode . '.png';
+    $remoteFlagUrl = 'https://flagcdn.com/w80/' . $flagCode . '.png';
+    $visaCountry['local_flag'] = $localFlagPath;
+    $visaCountry['remote_flag'] = $remoteFlagUrl;
+    $visaCountry['flag_image'] = mts_asset_image($localFlagPath, $remoteFlagUrl);
+}
+unset($visaCountry);
+
+foreach ($tourPackages as &$pkgItem) {
+    $subFolder = (($pkgItem['category'] ?? '') === 'Domestic') ? 'domestic' : 'international';
+    $localPkgPath = 'assets/image/packages/' . $subFolder . '/' . $pkgItem['slug'] . '.jpg';
+    $pkgItem['local_image'] = $localPkgPath;
+    $pkgItem['remote_image'] = $pkgItem['image'];
+    $pkgItem['image'] = mts_asset_image($localPkgPath, $pkgItem['remote_image']);
+}
+unset($pkgItem);
+

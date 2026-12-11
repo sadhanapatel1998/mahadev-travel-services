@@ -9,29 +9,23 @@ $address = trim((string)($businessInfo['address'] ?? ''));
 $officeHours = trim((string)($businessInfo['office_hours'] ?? ''));
 $hasContactInfo = ($phone !== '' || $whatsappDigits !== '' || $email !== '' || $address !== '' || $officeHours !== '');
 $isWhatsappConfigured = ($whatsappDigits !== '');
+$hasFooterLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png');
 ?>
     <footer class="site-footer text-light pt-5 pb-4 mt-auto">
         <div class="container">
             <div class="row g-4 pb-4 border-bottom border-light border-opacity-10">
                 <div class="col-lg-4 col-md-6">
-                    <div class="d-flex align-items-center gap-2 mb-3">
-                        <span class="brand-mark brand-mark-footer" aria-hidden="true">
-                            <?php if (file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png')): ?>
-                                <img src="assets/image/logo/mahadev-logo.png" alt="" class="brand-mark-img">
-                            <?php elseif (file_exists(__DIR__ . '/../assets/images/logo.jpg')): ?>
-                                <img src="assets/images/logo.jpg" alt="" class="brand-mark-img">
-                            <?php else: ?>
-                                <svg viewBox="0 0 64 64" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <circle cx="32" cy="36" r="15" stroke="#e5c158" stroke-width="2.2"/>
-                                    <ellipse cx="32" cy="36" rx="7" ry="15" stroke="#e5c158" stroke-width="1.6"/>
-                                    <line x1="17" y1="36" x2="47" y2="36" stroke="#e5c158" stroke-width="1.6"/>
-                                    <path d="M16 19C14 31 16 53 32 54C48 53 50 31 48 19" stroke="#c99b3b" stroke-width="3" stroke-linecap="round"/>
-                                    <path d="M32 6L35 16L43 20L35 21L34 27L32 25L30 27L29 21L21 20L29 16L32 6Z" fill="#e5c158"/>
-                                </svg>
-                            <?php endif; ?>
-                        </span>
-                        <span class="h5 mb-0 text-white fw-bold"><?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?></span>
-                    </div>
+                    <a href="index.php" class="d-inline-block text-decoration-none mb-3">
+                        <?php if ($hasFooterLogoFile): ?>
+                            <img
+                                src="assets/image/logo/mahadev-logo.png"
+                                alt="<?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?> logo"
+                                class="footer-logo-img"
+                            >
+                        <?php else: ?>
+                            <span class="h5 mb-0 text-white fw-bold"><?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?></span>
+                        <?php endif; ?>
+                    </a>
                     <p class="footer-muted mb-3">
                         <?= htmlspecialchars($siteDesc, ENT_QUOTES, 'UTF-8') ?>
                     </p>
@@ -42,15 +36,16 @@ $isWhatsappConfigured = ($whatsappDigits !== '');
                         data-bs-target="#enquiryModal"
                         data-service="General Travel Enquiry"
                     >
-                        <i class="bi bi-chat-dots-fill me-1" aria-hidden="true"></i>Get a Quote
+                        <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
+                        <span>Get a Quote</span>
                     </button>
                 </div>
 
                 <div class="col-lg-2 col-md-6">
-                    <h2 class="h6 text-uppercase text-saffron fw-bold mb-3">Quick Links</h2>
+                    <h2 class="footer-col-heading">Quick Links</h2>
                     <ul class="list-unstyled footer-links mb-0">
                         <?php foreach ($navLinks as $link): ?>
-                            <li class="mb-2">
+                            <li>
                                 <a href="<?= htmlspecialchars($link['url'], ENT_QUOTES, 'UTF-8') ?>">
                                     <?= htmlspecialchars($link['label'], ENT_QUOTES, 'UTF-8') ?>
                                 </a>
@@ -60,10 +55,10 @@ $isWhatsappConfigured = ($whatsappDigits !== '');
                 </div>
 
                 <div class="col-lg-3 col-md-6">
-                    <h2 class="h6 text-uppercase text-saffron fw-bold mb-3">Our Services</h2>
+                    <h2 class="footer-col-heading">Our Services</h2>
                     <ul class="list-unstyled footer-links mb-0">
                         <?php foreach ($services as $service): ?>
-                            <li class="mb-2">
+                            <li>
                                 <a href="<?= htmlspecialchars($service['url'], ENT_QUOTES, 'UTF-8') ?>">
                                     <?= htmlspecialchars($service['title'], ENT_QUOTES, 'UTF-8') ?>
                                 </a>
@@ -73,7 +68,7 @@ $isWhatsappConfigured = ($whatsappDigits !== '');
                 </div>
 
                 <div class="col-lg-3 col-md-6">
-                    <h2 class="h6 text-uppercase text-saffron fw-bold mb-3">Contact Details</h2>
+                    <h2 class="footer-col-heading">Contact Details</h2>
                     <?php if ($hasContactInfo): ?>
                         <ul class="list-unstyled footer-contact mb-0">
                             <?php if ($phone !== ''): ?>
@@ -124,9 +119,9 @@ $isWhatsappConfigured = ($whatsappDigits !== '');
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-3 gap-2 small footer-muted">
                 <p class="mb-0">&copy; <?= date('Y') ?> <?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?>. All rights reserved.</p>
                 <div class="d-flex flex-wrap gap-3 align-items-center">
-                    <a href="faq.php" class="footer-muted text-decoration-none">FAQs</a>
-                    <a href="privacy-policy.php" class="footer-muted text-decoration-none">Privacy Policy</a>
-                    <a href="terms-and-conditions.php" class="footer-muted text-decoration-none">Terms &amp; Conditions</a>
+                    <a href="faq.php" class="footer-legal-link">FAQs</a>
+                    <a href="privacy-policy.php" class="footer-legal-link">Privacy Policy</a>
+                    <a href="terms-and-conditions.php" class="footer-legal-link">Terms &amp; Conditions</a>
                 </div>
             </div>
         </div>
