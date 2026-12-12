@@ -32,7 +32,7 @@ $activeMenu = 'about';
                         journeys with personal guidance—covering tourist visas, air ticketing, hotel booking, tour
                         packages, and passport assistance.
                     </p>
-                    <p class="text-muted small mb-4">
+                    <p class="mb-4">
                         Instead of automated portals with hidden conditions, our team works directly with you over phone
                         or WhatsApp to shortlist routes, prepare document checklists, customise sample itineraries, and
                         confirm current availability and pricing before you book.
@@ -172,52 +172,266 @@ $activeMenu = 'about';
         </div>
     </section> -->
 
-    <section class="section-pad bg-ivory-alt">
-        <div class="container">
-            <div class="text-center mb-5">
-                <span class="section-eyebrow">How We Work</span>
-                <h2 class="fw-bold mb-2">How Our Team Helps You Plan &amp; Enquire</h2>
-                <p class="text-muted mx-auto" style="max-width: 40rem;">
-                    A straightforward four-step workflow designed to give you clarity before you commit to any booking.
-                </p>
+    <section class="section-pad about-services-dark-section" aria-labelledby="about-services-heading">
+        <div class="container position-relative z-2">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+                <div>
+                    <span class="eyebrow-left eyebrow-left-light mb-1">What We Offer</span>
+                    <h2 id="about-services-heading" class="fw-bold text-white mb-1">Five Core Travel Services Under One
+                        Roof</h2>
+                    <p class="text-white-50 mb-0">
+                        Explore dedicated assistance for every part of your domestic or international trip.
+                    </p>
+                </div>
+                <div class="flex-shrink-0">
+                    <button type="button" class="btn btn-saffron" data-bs-toggle="modal" data-bs-target="#enquiryModal"
+                        data-service="General Travel Enquiry">
+                        <span>Get a Quote</span>
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </div>
             </div>
 
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-3">
-                    <div class="mts-card h-100 p-4">
-                        <span class="step-number mb-3">1</span>
-                        <h3 class="h6 fw-bold">Send Your Enquiry</h3>
-                        <p class="small text-muted mb-0">Use the Get a Quote button or Contact page to share your
-                            service, destination, and travel dates.</p>
+            <?php
+            $servicePngCandidates = [
+                'tourist-visa' => ['assets/image/service/visa.png', 'assets/image/service/tourist-visa.png'],
+                'air-ticketing' => ['assets/image/service/flight.png', 'assets/image/service/air-ticketing.png'],
+                'hotel-booking' => ['assets/image/service/hotel.png', 'assets/image/service/hotels.png', 'assets/image/service/hotel-booking.png'],
+                'tour-packages' => ['assets/image/service/earth.png', 'assets/image/service/tour-packages.png'],
+                'passport-assistance' => ['assets/image/service/passport.png', 'assets/image/service/passport-assistance.png'],
+            ];
+            ?>
+            <div class="row row-cols-2 row-cols-lg-5 g-3 justify-content-center">
+                <?php $serviceList = array_values($services);
+                $lastServiceIdx = count($serviceList) - 1; ?>
+                <?php foreach ($serviceList as $idx => $service): ?>
+                    <?php
+                    $servicePngPath = '';
+                    $candidates = $servicePngCandidates[$service['id']] ?? [];
+                    if (!empty($service['img'])) {
+                        $candidates[] = $service['img'];
+                    }
+                    foreach ($candidates as $candidatePath) {
+                        if (file_exists(__DIR__ . '/' . $candidatePath)) {
+                            $servicePngPath = $candidatePath;
+                            break;
+                        }
+                    }
+                    ?>
+                    <div class="col<?= $idx === $lastServiceIdx ? ' about-service-last-col' : '' ?>"
+                        data-aos-anim="fade-up">
+                        <article class="about-service-card about-service-accent-<?= $idx % 5 ?> h-100 d-flex flex-column">
+                            <div class="about-service-top">
+                                <span class="about-service-icon-pedestal" aria-hidden="true">
+                                    <?php if ($servicePngPath !== ''): ?>
+                                        <img src="<?= htmlspecialchars($servicePngPath, ENT_QUOTES, 'UTF-8') ?>" alt=""
+                                            class="about-service-png">
+                                    <?php else: ?>
+                                        <i class="bi <?= htmlspecialchars($service['icon'], ENT_QUOTES, 'UTF-8') ?>"></i>
+                                    <?php endif; ?>
+                                </span>
+                                <span class="about-service-watermark" aria-hidden="true">0<?= $idx + 1 ?></span>
+                            </div>
+                            <div class="about-service-body d-flex flex-column flex-grow-1">
+                                <span class="about-service-kicker">Service 0<?= $idx + 1 ?></span>
+                                <h3 class="h6 fw-bold text-white mb-2">
+                                    <?= htmlspecialchars($service['title'], ENT_QUOTES, 'UTF-8') ?>
+                                </h3>
+                                <p class="about-service-desc small mb-3 flex-grow-1">
+                                    <?= htmlspecialchars($service['summary'], ENT_QUOTES, 'UTF-8') ?>
+                                </p>
+                                <div
+                                    class="about-service-actions d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2">
+                                    <a href="<?= htmlspecialchars($service['url'], ENT_QUOTES, 'UTF-8') ?>"
+                                        class="about-service-link text-decoration-none">
+                                        <span>Details</span>
+                                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                                    </a>
+                                    <button type="button" class="btn btn-saffron btn-sm" data-bs-toggle="modal"
+                                        data-bs-target="#enquiryModal"
+                                        data-service="<?= htmlspecialchars($service['title'], ENT_QUOTES, 'UTF-8') ?>">
+                                        Enquire
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who We Help Section -->
+    <section class="section-pad bg-white overflow-hidden" aria-labelledby="who-we-help-heading">
+        <div class="container">
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-lg-6" data-aos-anim="slide-right">
+                    <div class="who-help-stage">
+                        <div class="who-help-backdrop" aria-hidden="true"></div>
+                        <div class="who-help-media">
+                            <?php $whoHelpImg = file_exists(__DIR__ . '/assets/image/about/who-we-help.jpg') ? 'assets/image/about/who-we-help.jpg' : 'assets/image/about/about-img.jpg'; ?>
+                            <img src="<?= htmlspecialchars($whoHelpImg, ENT_QUOTES, 'UTF-8') ?>"
+                                alt="Travel planner reviewing itinerary brochures and maps at a desk"
+                                class="who-help-img" loading="lazy">
+                        </div>
+                        <div class="who-help-float-tag">
+                            <span class="who-help-float-dot" aria-hidden="true"><i
+                                    class="bi bi-compass-fill"></i></span>
+                            <span class="small fw-bold text-navy">Personalised Travel Support</span>
+                        </div>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="mts-card h-100 p-4">
-                        <span class="step-number mb-3">2</span>
-                        <h3 class="h6 fw-bold">Requirement Review</h3>
-                        <p class="small text-muted mb-0">We review passenger counts, preferred hotel standards, flight
-                            timings, or visa/passport document needs.</p>
+                <div class="col-lg-6" data-aos-anim="slide-left">
+                    <div class="mb-3">
+                        <span class="eyebrow-left eyebrow-left-light mb-1">Traveller Profiles</span>
+                        <h2 id="about-services-heading" class="fw-bold mb-1">Who We Help</h2>
+                        <p class="mb-0">
+                            We support different types of travelers with personalised planning and the right travel
+                            options
+                            for their needs.
+                        </p>
                     </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="mts-card h-100 p-4">
-                        <span class="step-number mb-3">3</span>
-                        <h3 class="h6 fw-bold">Custom Options &amp; Quote</h3>
-                        <p class="small text-muted mb-0">You receive curated itinerary, flight, or hotel options along
-                            with current availability and pricing.</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="mts-card h-100 p-4">
-                        <span class="step-number mb-3">4</span>
-                        <h3 class="h6 fw-bold">Direct Confirmation</h3>
-                        <p class="small text-muted mb-0">Once you approve the plan, our team confirms bookings manually
-                            and stays reachable for travel support.</p>
+
+                    <div class="who-help-list">
+                        <div class="who-help-item who-card-blue">
+                            <span class="who-help-icon who-icon-blue" aria-hidden="true">
+                                <i class="bi bi-person"></i>
+                            </span>
+                            <div class="flex-grow-1">
+                                <h3 class="h5 fw-bold text-navy mb-1">Solo Travellers</h3>
+                                <p class="text-muted mb-0">Flexible, well-planned trips with reliable support.</p>
+                            </div>
+                        </div>
+                        <div class="who-help-item who-card-gold">
+                            <span class="who-help-icon who-icon-gold" aria-hidden="true">
+                                <i class="bi bi-heart"></i>
+                            </span>
+                            <div class="flex-grow-1">
+                                <h3 class="h5 fw-bold text-navy mb-1">Families &amp; Couples</h3>
+                                <p class="text-muted mb-0">Comfortable, well-paced itineraries for a relaxed
+                                    travel experience.</p>
+                            </div>
+                        </div>
+                        <div class="who-help-item who-card-teal">
+                            <span class="who-help-icon who-icon-teal" aria-hidden="true">
+                                <i class="bi bi-people"></i>
+                            </span>
+                            <div class="flex-grow-1">
+                                <h3 class="h5 fw-bold text-navy mb-1">Groups &amp; Friends</h3>
+                                <p class=" text-muted mb-0">Coordinated travel planning that keeps everyone on the
+                                    same page.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- Frequently Asked Questions Section -->
+    <section class="section-pad bg-sand-tint" aria-labelledby="about-faq-heading">
+        <div class="container">
+            <div class="row align-items-stretch g-4 g-lg-5">
+                <div class="col-lg-4" data-aos-anim="fade-up">
+                    <div class="about-faq-intro-card h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <span class="about-faq-eyebrow mb-2">Need Clarity?</span>
+                            <h2 id="about-faq-heading" class="about-faq-heading mb-3">Frequently Asked Questions</h2>
+                            <p class="about-faq-sub mb-4">
+                                Quick answers to common questions to help you plan with confidence.
+                            </p>
+                        </div>
+                        <div>
+                            <button type="button" class="btn btn-saffron w-100" data-bs-toggle="modal"
+                                data-bs-target="#enquiryModal" data-service="General Travel Enquiry">
+                                <span>Get a Quote</span>
+                                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8 d-flex align-items-center" data-aos-anim="fade-up">
+                    <div class="accordion about-faq-accordion w-100" id="aboutFaqAccordion">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#aboutFaqOne" aria-expanded="false" aria-controls="aboutFaqOne">
+                                    <span class="about-faq-num" aria-hidden="true">01</span>
+                                    <span>What should I share in my enquiry?</span>
+                                </button>
+                            </h3>
+                            <div id="aboutFaqOne" class="accordion-collapse collapse"
+                                data-bs-parent="#aboutFaqAccordion">
+                                <div class="accordion-body text-muted small">
+                                    Share your name, mobile number, required service, destination, preferred travel
+                                    dates, and number of travellers.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#aboutFaqTwo" aria-expanded="false" aria-controls="aboutFaqTwo">
+                                    <span class="about-faq-num" aria-hidden="true">02</span>
+                                    <span>Can I customise my itinerary?</span>
+                                </button>
+                            </h3>
+                            <div id="aboutFaqTwo" class="accordion-collapse collapse"
+                                data-bs-parent="#aboutFaqAccordion">
+                                <div class="accordion-body text-muted small">
+                                    Yes. All listed packages are sample itineraries that can be customised for hotel
+                                    category, trip duration, sightseeing pace, and transfers.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#aboutFaqThree" aria-expanded="false" aria-controls="aboutFaqThree">
+                                    <span class="about-faq-num" aria-hidden="true">03</span>
+                                    <span>When is my booking confirmed?</span>
+                                </button>
+                            </h3>
+                            <div id="aboutFaqThree" class="accordion-collapse collapse"
+                                data-bs-parent="#aboutFaqAccordion">
+                                <div class="accordion-body text-muted small">
+                                    Once you approve the shared quote and itinerary, our team manually verifies
+                                    availability and confirms your booking directly by phone or WhatsApp.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- <section class="section-pad bg-white" aria-label="Travel enquiry call to action">
+        <div class="container">
+            <div
+                class="cta-band p-4 p-lg-5 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4">
+                <div>
+                    <span class="section-eyebrow text-saffron-light mb-1">Personal Travel Assistance</span>
+                    <h2 class="h3 fw-bold mb-2">Ready to Plan Your Next Journey?</h2>
+                    <p class="mb-0 text-white-50">
+                        Share your destination, travel dates, or visa requirements and our team will reply with tailored
+                        options.
+                    </p>
+                </div>
+                <div class="d-flex flex-wrap gap-3 flex-shrink-0">
+                    <button type="button" class="btn btn-saffron" data-bs-toggle="modal" data-bs-target="#enquiryModal"
+                        data-service="General Travel Enquiry">
+                        <span>Get a Quote</span>
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </button>
+                    <a href="tour-packages.php" class="btn btn-outline-light rounded-pill px-4">
+                        Explore Tour Packages
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section> -->
 </main>
 <?php
 $content = ob_get_clean();

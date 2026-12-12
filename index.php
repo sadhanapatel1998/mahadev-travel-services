@@ -206,7 +206,7 @@ $heroSlides = [
                         journeys with personal guidance—covering tourist visas, air ticketing, hotel booking, tour
                         packages, and passport assistance.
                     </p>
-                    <p class="text-muted small mb-4">
+                    <p class="mb-4">
                         Instead of automated portals with hidden conditions, our team works directly with you over phone
                         or WhatsApp to shortlist routes, prepare document checklists, customise sample itineraries, and
                         confirm current availability and pricing before you book.
