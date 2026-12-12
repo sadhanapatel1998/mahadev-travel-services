@@ -1389,9 +1389,17 @@ main {
 
 /* Inner Page Banner */
 .page-banner {
-    background: linear-gradient(135deg, var(--mts-navy-dark) 0%, var(--mts-navy) 70%, var(--mts-navy-soft) 100%);
+    background: linear-gradient(
+        135deg,
+        rgba(7, 24, 50, 0.90) 0%,
+        rgba(12, 38, 75, 0.75) 70%,
+        rgba(20, 55, 95, 0.55) 100%
+    ), url('../image/international-package/italy.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     color: #ffffff;
-    padding: 3.25rem 0;
+    padding: 4.25rem 0;
     border-bottom: 4px solid var(--mts-saffron);
 }
 
