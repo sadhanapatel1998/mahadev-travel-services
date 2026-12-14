@@ -24,7 +24,6 @@ $internationalRoutes = [
                 </ol>
             </nav>
             <h1>International Flight Tickets</h1>
-            <p class="lead">Compare global airline routes, transit times, and baggage rules with personalised assistance.</p>
         </div>
     </section>
 
@@ -53,7 +52,7 @@ $internationalRoutes = [
                 <div class="col-lg-9">
                     <div class="mts-card p-4 p-md-5 bg-white mb-4">
                         <img
-                            src="<?= htmlspecialchars(mts_asset_image('assets/image/flights/international-flights.jpg', 'https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=1200&q=80'), ENT_QUOTES, 'UTF-8') ?>"
+                            src="<?= htmlspecialchars(mts_asset_image('assets/image/resource/international-flights.jpg', 'assets/image/resource/international-flights.jpg'), ENT_QUOTES, 'UTF-8') ?>"
                             alt="International passenger aircraft taking off at sunset"
                             class="package-detail-hero-img mb-4"
                         >
@@ -81,7 +80,7 @@ $internationalRoutes = [
 
                         <div class="p-4 rounded-3 bg-ivory border-start border-4 border-warning mt-4">
                             <h3 class="h5 fw-bold mb-3">Why Enquire for International Flights With Us?</h3>
-                            <ul class="list-unstyled d-grid gap-2 mb-0 small">
+                            <ul class="list-unstyled d-grid gap-2 mb-0">
                                 <li class="d-flex gap-2">
                                     <i class="bi bi-check-circle-fill text-saffron mt-1" aria-hidden="true"></i>
                                     <span>Practical comparison of non-stop and one-stop international routes</span>
@@ -106,7 +105,7 @@ $internationalRoutes = [
                         <?php foreach ($internationalRoutes as $item): ?>
                             <div class="col-md-6">
                                 <div class="mts-card p-4 h-100 bg-white d-flex flex-column">
-                                    <h3 class="h6 fw-bold mb-2"><?= htmlspecialchars($item['route'], ENT_QUOTES, 'UTF-8') ?></h3>
+                                    <h3 class="h5 fw-bold mb-2"><?= htmlspecialchars($item['route'], ENT_QUOTES, 'UTF-8') ?></h3>
                                     <p class="small text-muted mb-3 flex-grow-1"><?= htmlspecialchars($item['notes'], ENT_QUOTES, 'UTF-8') ?></p>
                                     <button
                                         type="button"

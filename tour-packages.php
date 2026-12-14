@@ -25,7 +25,6 @@ $internationalCount = count(array_filter($tourPackages, static fn($p) => ($p['ca
                 </ol>
             </nav>
             <h1>Domestic &amp; International Tour Packages</h1>
-            <p class="lead">Explore <?= $totalCount ?> sample holiday itineraries across India and international destinations. Every package can be customised for your dates and group size.</p>
         </div>
     </section>
 
@@ -38,88 +37,110 @@ $internationalCount = count(array_filter($tourPackages, static fn($p) => ($p['ca
                 </div>
             </div>
 
-            <div class="row g-3 align-items-center justify-content-between mb-4">
-                <div class="col-lg-auto">
-                    <div class="btn-group flex-wrap" role="group" aria-label="Filter tour packages by category">
-                        <button type="button" class="btn <?= $requestedCategory === 'All' ? 'btn-navy' : 'btn-outline-navy' ?>" data-package-filter="All" aria-pressed="<?= $requestedCategory === 'All' ? 'true' : 'false' ?>">
+            <div class="mts-pkg-toolbar p-3 p-lg-3 mb-4">
+                <div class="d-flex flex-column flex-xl-row align-items-stretch align-items-xl-center justify-content-between gap-3">
+                    <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter tour packages by category">
+                        <button type="button" class="btn btn-sm <?= $requestedCategory === 'All' ? 'btn-navy' : 'btn-outline-navy' ?>" data-package-filter="All" aria-pressed="<?= $requestedCategory === 'All' ? 'true' : 'false' ?>">
                             All Packages (<?= $totalCount ?>)
                         </button>
-                        <button type="button" class="btn <?= $requestedCategory === 'International' ? 'btn-navy' : 'btn-outline-navy' ?>" data-package-filter="International" aria-pressed="<?= $requestedCategory === 'International' ? 'true' : 'false' ?>">
+                        <button type="button" class="btn btn-sm <?= $requestedCategory === 'International' ? 'btn-navy' : 'btn-outline-navy' ?>" data-package-filter="International" aria-pressed="<?= $requestedCategory === 'International' ? 'true' : 'false' ?>">
                             International (<?= $internationalCount ?>)
                         </button>
-                        <button type="button" class="btn <?= $requestedCategory === 'Domestic' ? 'btn-navy' : 'btn-outline-navy' ?>" data-package-filter="Domestic" aria-pressed="<?= $requestedCategory === 'Domestic' ? 'true' : 'false' ?>">
+                        <button type="button" class="btn btn-sm <?= $requestedCategory === 'Domestic' ? 'btn-navy' : 'btn-outline-navy' ?>" data-package-filter="Domestic" aria-pressed="<?= $requestedCategory === 'Domestic' ? 'true' : 'false' ?>">
                             Domestic (<?= $domesticCount ?>)
                         </button>
                     </div>
-                </div>
 
-                <div class="col-md-6 col-lg-4">
-                    <label for="packageSearchInput" class="visually-hidden">Search tour packages</label>
-                    <div class="input-group">
-                        <span class="input-group-text bg-white"><i class="bi bi-search text-muted" aria-hidden="true"></i></span>
-                        <input
-                            type="search"
-                            id="packageSearchInput"
-                            class="form-control"
-                            placeholder="Search destination (e.g., Dubai, Paris, Goa)..."
+                    <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-2 flex-xl-grow-1 justify-content-xl-end">
+                        <div class="mts-pkg-search flex-grow-1">
+                            <label for="packageSearchInput" class="visually-hidden">Search tour packages</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-saffron-hover" aria-hidden="true"></i></span>
+                                <input
+                                    type="search"
+                                    id="packageSearchInput"
+                                    class="form-control border-start-0"
+                                    placeholder="Search destination (e.g., Dubai, Paris, Goa)..."
+                                >
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn btn-saffron btn-sm flex-shrink-0"
+                            data-bs-toggle="modal"
+                            data-bs-target="#enquiryModal"
+                            data-service="Domestic and International Tour Packages"
                         >
+                            <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
+                            <span>Request Custom Package</span>
+                        </button>
                     </div>
-                </div>
-
-                <div class="col-lg-auto">
-                    <button
-                        type="button"
-                        class="btn btn-saffron w-100"
-                        data-bs-toggle="modal"
-                        data-bs-target="#enquiryModal"
-                        data-service="Domestic and International Tour Packages"
-                    >
-                        <i class="bi bi-chat-dots-fill me-1" aria-hidden="true"></i>Request Custom Package
-                    </button>
                 </div>
             </div>
 
-            <div class="row g-4" id="packagesGrid">
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="packagesGrid">
                 <?php foreach ($tourPackages as $pkg): ?>
                     <?php
                         $isHiddenInitial = ($requestedCategory !== 'All' && $pkg['category'] !== $requestedCategory);
                         $searchText = strtolower($pkg['name'] . ' ' . $pkg['destination'] . ' ' . $pkg['category']);
+                        $isIntlPkg = ($pkg['category'] === 'International');
                     ?>
                     <div
-                        class="col-md-6 col-lg-4<?= $isHiddenInitial ? ' d-none' : '' ?>"
+                        class="col<?= $isHiddenInitial ? ' d-none' : '' ?>"
                         data-package-category="<?= htmlspecialchars($pkg['category'], ENT_QUOTES, 'UTF-8') ?>"
                         data-package-search="<?= htmlspecialchars($searchText, ENT_QUOTES, 'UTF-8') ?>"
                     >
-                        <article class="mts-card h-100 d-flex flex-column">
-                            <div class="package-card-media">
-                                <img
-                                    src="<?= htmlspecialchars($pkg['image'], ENT_QUOTES, 'UTF-8') ?>"
-                                    alt="<?= htmlspecialchars($pkg['image_alt'], ENT_QUOTES, 'UTF-8') ?>"
-                                    loading="lazy"
-                                >
-                                <span class="package-badge-top"><?= htmlspecialchars($pkg['category'], ENT_QUOTES, 'UTF-8') ?></span>
+                        <article class="pkg-showcase-card h-100 d-flex flex-column">
+                            <div class="pkg-showcase-media">
+                                <a href="tour-package.php?slug=<?= urlencode($pkg['slug']) ?>" class="d-block h-100">
+                                    <img
+                                        src="<?= htmlspecialchars($pkg['image'], ENT_QUOTES, 'UTF-8') ?>"
+                                        alt="<?= htmlspecialchars($pkg['image_alt'], ENT_QUOTES, 'UTF-8') ?>"
+                                        class="pkg-showcase-img"
+                                        loading="lazy"
+                                    >
+                                </a>
+                                <span class="pkg-cat-pill <?= $isIntlPkg ? 'pill-intl' : 'pill-dom' ?>">
+                                    <i class="bi <?= $isIntlPkg ? 'bi-globe2' : 'bi-geo-alt-fill' ?> me-1" aria-hidden="true"></i>
+                                    <?= htmlspecialchars($pkg['category'], ENT_QUOTES, 'UTF-8') ?>
+                                </span>
                                 <?php if (!empty($pkg['is_sample'])): ?>
-                                    <span class="package-sample-badge">Sample Package</span>
+                                    <span class="pkg-sample-pill">Sample Package</span>
                                 <?php endif; ?>
+                                <span class="pkg-duration-pill">
+                                    <i class="bi bi-clock-fill text-saffron-light me-1" aria-hidden="true"></i>
+                                    <?= htmlspecialchars($pkg['duration'], ENT_QUOTES, 'UTF-8') ?>
+                                </span>
                             </div>
-                            <div class="p-4 d-flex flex-column flex-grow-1">
-                                <div class="small text-muted mb-1">
-                                    <i class="bi bi-clock me-1 text-saffron" aria-hidden="true"></i><?= htmlspecialchars($pkg['duration'], ENT_QUOTES, 'UTF-8') ?>
-                                    &bull;
-                                    <i class="bi bi-geo-alt ms-1 me-1 text-saffron" aria-hidden="true"></i><?= htmlspecialchars($pkg['destination'], ENT_QUOTES, 'UTF-8') ?>
+
+                            <div class="pkg-showcase-body d-flex flex-column flex-grow-1">
+                                <div class="pkg-dest-kicker mb-1">
+                                    <i class="bi bi-geo-alt-fill text-saffron-hover me-1" aria-hidden="true"></i>
+                                    <span><?= htmlspecialchars($pkg['destination'], ENT_QUOTES, 'UTF-8') ?></span>
                                 </div>
-                                <h2 class="h5 fw-bold mb-2">
-                                    <?= htmlspecialchars($pkg['name'], ENT_QUOTES, 'UTF-8') ?>
+                                <h2 class="h5 fw-bold text-navy mb-2">
+                                    <a href="tour-package.php?slug=<?= urlencode($pkg['slug']) ?>" class="text-decoration-none text-navy pkg-title-link">
+                                        <?= htmlspecialchars($pkg['name'], ENT_QUOTES, 'UTF-8') ?>
+                                    </a>
                                 </h2>
-                                <p class="text-muted small mb-4 flex-grow-1">
+                                <p class="text-muted small mb-4 flex-grow-1 pkg-card-summary">
                                     <?= htmlspecialchars($pkg['summary'], ENT_QUOTES, 'UTF-8') ?>
                                 </p>
-                                <div class="d-flex justify-content-between align-items-center pt-3 border-top">
-                                    <span class="fw-bold text-navy small">
-                                        <?= htmlspecialchars($pkg['price_label'] ?: 'Request a Quote', ENT_QUOTES, 'UTF-8') ?>
-                                    </span>
+                                <div class="pkg-showcase-footer d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3">
+                                    <button
+                                        type="button"
+                                        class="btn btn-link p-0 text-decoration-none fw-bold text-navy small"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#enquiryModal"
+                                        data-service="Domestic and International Tour Packages"
+                                        data-destination="<?= htmlspecialchars($pkg['name'], ENT_QUOTES, 'UTF-8') ?>"
+                                    >
+                                        <i class="bi bi-tag-fill text-saffron-hover me-1" aria-hidden="true"></i><?= htmlspecialchars($pkg['price_label'] ?: 'Request a Quote', ENT_QUOTES, 'UTF-8') ?>
+                                    </button>
                                     <a href="tour-package.php?slug=<?= urlencode($pkg['slug']) ?>" class="btn btn-saffron btn-sm">
-                                        View Details
+                                        <span>View Details</span>
+                                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
                                     </a>
                                 </div>
                             </div>

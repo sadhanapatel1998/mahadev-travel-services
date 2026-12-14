@@ -212,7 +212,7 @@ $isWhatsappConfigured = ($whatsappDigits !== '');
                             <div class="mt-4">
                                 <button
                                     type="submit"
-                                    class="btn btn-saffron btn-lg px-4"
+                                    class="btn btn-saffron px-4"
                                     <?= !$isWhatsappConfigured ? 'disabled aria-disabled="true"' : '' ?>
                                 >
                                     <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>Continue to WhatsApp
@@ -221,6 +221,46 @@ $isWhatsappConfigured = ($whatsappDigits !== '');
                         </form>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Map Section -->
+    <section class="section-pad bg-white border-top" aria-labelledby="contact-map-heading">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+                <div>
+                    <span class="eyebrow-left mb-1">Office Location</span>
+                    <h2 id="contact-map-heading" class="h3 fw-bold mb-1">Find Us on Google Maps</h2>
+                    <?php if ($address !== ''): ?>
+                        <p class="text-muted mb-0">
+                            <i class="bi bi-geo-alt-fill text-saffron-hover me-1" aria-hidden="true"></i>
+                            <?= htmlspecialchars($address, ENT_QUOTES, 'UTF-8') ?>
+                        </p>
+                    <?php endif; ?>
+                </div>
+                <div class="flex-shrink-0">
+                    <a
+                        href="https://www.google.com/maps/search/?api=1&query=Mahadev+Travel+Services&query_place_id=ChIJD7H9YXQbDTkRlDMSGF7_n7c"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-outline-navy btn-sm"
+                    >
+                        <i class="bi bi-map me-1" aria-hidden="true"></i>
+                        <span>Open in Google Maps</span>
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-map-frame">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3504.272402355862!2d77.0441502!3d28.5615818!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1b7461fdb10f%3A0xb79ff05e18123394!2sMahadev%20Travel%20Services!5e0!3m2!1sen!2sin!4v1797232498452!5m2!1sen!2sin"
+                    title="Mahadev Travel Services Location on Google Maps"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
             </div>
         </div>
     </section>

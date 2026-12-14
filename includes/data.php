@@ -10,10 +10,10 @@ $businessInfo = [
     'tagline' => 'Thoughtful Travel Planning for Visas, Flights, Hotels, Passports & Curated Tours',
     'description' => 'Mahadev Travel Services is an enquiry-based travel agency helping individuals, families, and groups plan domestic and international journeys with personal guidance.',
     // Sample placeholder contact details (replace with verified client details before launch).
-    'phone' => '+91 98765 43210',
-    'whatsapp' => '919876543210',
-    'email' => 'info@mahadevtravelservices.example',
-    'address' => 'Shop No. 12, Sample Travel Arcade, New Delhi - 110001',
+    'phone' => '+919899565432',
+    'whatsapp' => '919899565432',
+    'email' => 'Mahadevtravelservices82@gmail.com',
+    'address' => 'A-3, plot no.24, Sector 23, New Delhi, Delhi 110077',
     'office_hours' => 'Mon - Sat: 10:00 AM - 7:00 PM',
 ];
 
@@ -38,11 +38,11 @@ $navLinks = [
         'label' => 'Air Ticketing',
         'url' => 'air-ticketing.php',
     ],
-    [
-        'key' => 'hotel-booking',
-        'label' => 'Hotel Booking',
-        'url' => 'hotel-booking.php',
-    ],
+    // [
+    //     'key' => 'hotel-booking',
+    //     'label' => 'Hotel Booking',
+    //     'url' => 'hotel-booking.php',
+    // ],
     [
         'key' => 'tour-packages',
         'label' => 'Tour Packages',
