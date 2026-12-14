@@ -32,7 +32,7 @@ $domesticRoutes = [
         <div class="container">
             <div class="row g-4 align-items-start">
                 <!-- Left Sidebar: Explore Flight Tickets -->
-                <div class="col-lg-3">
+                <div class="col-lg-3 mts-sticky-sidebar">
                     <aside class="mts-card p-3 bg-white">
                         <h2 class="h6 fw-bold text-navy mb-3 pb-2 border-bottom">Explore Flight Tickets</h2>
                         <div class="list-group list-group-flush gap-2">

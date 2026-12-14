@@ -269,7 +269,7 @@ $activeMenu = 'about';
                     <div class="who-help-stage">
                         <div class="who-help-backdrop" aria-hidden="true"></div>
                         <div class="who-help-media">
-                            <?php $whoHelpImg = file_exists(__DIR__ . '/assets/image/about/who-we-help.jpg') ? 'assets/image/about/who-we-help.jpg' : 'assets/image/about/about-img.jpg'; ?>
+                            <?php $whoHelpImg = file_exists(__DIR__ . 'assets/image/about/about-2.jpg') ? 'assets/image/about/about-2.jpg' : 'assets/image/about/about-2.jpg'; ?>
                             <img src="<?= htmlspecialchars($whoHelpImg, ENT_QUOTES, 'UTF-8') ?>"
                                 alt="Travel planner reviewing itinerary brochures and maps at a desk"
                                 class="who-help-img" loading="lazy">
@@ -362,7 +362,7 @@ $activeMenu = 'about';
                             </h3>
                             <div id="aboutFaqOne" class="accordion-collapse collapse"
                                 data-bs-parent="#aboutFaqAccordion">
-                                <div class="accordion-body text-muted small">
+                                <div class="accordion-body">
                                     Share your name, mobile number, required service, destination, preferred travel
                                     dates, and number of travellers.
                                 </div>
@@ -378,7 +378,7 @@ $activeMenu = 'about';
                             </h3>
                             <div id="aboutFaqTwo" class="accordion-collapse collapse"
                                 data-bs-parent="#aboutFaqAccordion">
-                                <div class="accordion-body text-muted small">
+                                <div class="accordion-body">
                                     Yes. All listed packages are sample itineraries that can be customised for hotel
                                     category, trip duration, sightseeing pace, and transfers.
                                 </div>
@@ -394,9 +394,26 @@ $activeMenu = 'about';
                             </h3>
                             <div id="aboutFaqThree" class="accordion-collapse collapse"
                                 data-bs-parent="#aboutFaqAccordion">
-                                <div class="accordion-body text-muted small">
+                                <div class="accordion-body">
                                     Once you approve the shared quote and itinerary, our team manually verifies
                                     availability and confirms your booking directly by phone or WhatsApp.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#aboutFaqFour" aria-expanded="false" aria-controls="aboutFaqFour">
+                                    <span class="about-faq-num" aria-hidden="true">04</span>
+                                    <span>Can I book just a flight or hotel?</span>
+                                </button>
+                            </h3>
+                            <div id="aboutFaqFour" class="accordion-collapse collapse"
+                                data-bs-parent="#aboutFaqAccordion">
+                                <div class="accordion-body">
+                                    Yes. You can request flight tickets or hotel accommodation separately.
+                                    Share your destination, travel dates, and preferences so our team can
+                                    suggest suitable options.
                                 </div>
                             </div>
                         </div>

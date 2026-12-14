@@ -1400,7 +1400,7 @@ main {
     background-repeat: no-repeat;
     color: #ffffff;
     padding: 4.25rem 0;
-    border-bottom: 4px solid var(--mts-saffron);
+    border-bottom: 2px solid var(--mts-saffron);
 }
 
 .page-banner h1 {
@@ -2496,7 +2496,7 @@ main {
 .about-faq-accordion .accordion-item {
     background-color: #ffffff;
     border: 1px solid rgba(201, 155, 59, 0.32);
-    border-left: 4px solid var(--mts-saffron);
+    /* border-left: 4px solid var(--mts-saffron); */
     border-radius: 0.95rem !important;
     overflow: hidden;
     box-shadow: 0 8px 22px rgba(7, 19, 36, 0.06);
@@ -2506,8 +2506,8 @@ main {
     display: flex;
     align-items: center;
     gap: 0.85rem;
-    font-weight: 700;
-    font-size: 0.96rem;
+    font-weight: 600;
+    font-size: 1rem;
     color: var(--mts-navy);
     background-color: #ffffff;
     padding: 1rem 1.25rem;
@@ -2545,13 +2545,12 @@ main {
     background-size: 0.95rem;
 }
 
-.about-faq-accordion .accordion-body {
+/* .about-faq-accordion .accordion-body {
     padding: 0 1.25rem 1.15rem 4.1rem;
 }
     width: 3.25rem;
-    height: 3.25rem;
     object-fit: contain;
-}
+} */
 
 .about-photo-wrapper {
     position: relative;
@@ -3241,5 +3240,190 @@ main {
     .btn-outline-navy:hover .bi-arrow-right,
     .btn-cream-outline:hover .bi-arrow-right {
         transform: none;
+    }
+}
+
+/* Air Ticketing Page - Split Image Showcase & Boarding-Pass Sector Cards */
+.air-coord-list {
+    display: grid;
+    gap: 0.7rem;
+}
+
+.air-coord-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.7rem 0.9rem;
+    background-color: #ffffff;
+    border: 1px solid rgba(201, 155, 59, 0.28);
+    border-radius: 0.85rem;
+    box-shadow: 0 5px 14px rgba(7, 19, 36, 0.04);
+}
+
+.air-coord-icon {
+    width: 2.45rem;
+    height: 2.45rem;
+    border-radius: 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.air-icon-blue {
+    background: linear-gradient(135deg, #e0edff 0%, #dbeafe 100%);
+    color: #1d4ed8;
+}
+
+.air-icon-gold {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    color: #b45309;
+}
+
+.air-icon-teal {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    color: #0f766e;
+}
+
+.air-hero-stage {
+    position: relative;
+    padding: 0 0 1.25rem 0.85rem;
+}
+
+.air-hero-backdrop {
+    position: absolute;
+    top: 0.85rem;
+    left: 0;
+    width: 85%;
+    height: 85%;
+    border-radius: 2rem 0.75rem 2rem 0.75rem;
+    background: linear-gradient(135deg, rgba(201, 155, 59, 0.24) 0%, rgba(12, 29, 54, 0.09) 100%);
+    border: 1.5px solid rgba(201, 155, 59, 0.45);
+    z-index: 0;
+}
+
+.air-hero-frame {
+    position: relative;
+    z-index: 1;
+    border-radius: 2rem 0.75rem 2rem 0.75rem;
+    overflow: hidden;
+    border: 2px solid #ffffff;
+    box-shadow: 0 22px 46px rgba(7, 19, 36, 0.16);
+}
+
+.air-hero-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.air-hero-float-card {
+    position: absolute;
+    left: 1.75rem;
+    bottom: 0;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.65rem 1.05rem;
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(201, 155, 59, 0.5);
+    border-radius: 999px;
+    box-shadow: 0 12px 26px rgba(7, 19, 36, 0.15);
+}
+
+.air-hero-float-icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--mts-navy) 0%, var(--mts-navy-soft) 100%);
+    color: var(--mts-saffron-light);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+}
+
+.air-route-card {
+    background: linear-gradient(180deg, #ffffff 0%, #fcfaf5 100%);
+    border: 1px solid rgba(201, 155, 59, 0.34);
+    border-top: 3px solid var(--mts-navy);
+    border-radius: 1.1rem;
+    padding: 1.4rem;
+    box-shadow: 0 8px 22px rgba(7, 19, 36, 0.05);
+    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.24s ease;
+}
+
+.air-route-card.route-dom {
+    border-top-color: #0f766e;
+}
+
+.air-route-card.route-intl {
+    border-top-color: var(--mts-saffron);
+}
+
+.air-route-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 34px rgba(7, 19, 36, 0.11);
+}
+
+.air-route-pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.26rem 0.72rem;
+    border-radius: 999px;
+}
+
+.route-intl .air-route-pill {
+    background-color: #fbf5e6;
+    color: #916610;
+    border: 1px solid rgba(201, 155, 59, 0.45);
+}
+
+.route-dom .air-route-pill {
+    background-color: #ecfdf5;
+    color: #0f766e;
+    border: 1px solid rgba(15, 118, 110, 0.3);
+}
+
+.air-route-plane-badge {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--mts-navy) 0%, var(--mts-navy-soft) 100%);
+    color: var(--mts-saffron-light);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: transform 0.25s ease;
+}
+
+.air-route-card:hover .air-route-plane-badge {
+    transform: translateX(3px) rotate(12deg);
+}
+
+.air-route-footer {
+    border-top: 1px dashed rgba(12, 29, 54, 0.14);
+}
+
+.air-route-tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--mts-navy);
+}
+
+@media (min-width: 992px) {
+    .mts-sticky-sidebar {
+        position: sticky;
+        top: 96px;
+        z-index: 3;
     }
 }

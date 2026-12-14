@@ -16,21 +16,27 @@ $activeMenu = 'tourist-visa';
                 </ol>
             </nav>
             <h1>Tourist Visa Assistance</h1>
-            <p class="lead">Practical guidance on visa checklists, form preparation, and supporting travel documents for international trips.</p>
         </div>
     </section>
 
-    <section class="section-pad bg-ivory">
+    <section class="section-pad bg-white">
         <div class="container">
             <div class="row g-4 align-items-start">
                 <div class="col-lg-7">
+
+                    <img src="assets/image/service/visa2.jpg" alt="Passport And Visa Image" class="img-fluid mb-3 rounded-3">
+
                     <span class="section-eyebrow">Visa Support</span>
                     <h2 class="fw-bold mb-3">Organised Documentation Before You Apply</h2>
                     <p>
-                        Every embassy and consulate follows specific rules for passport validity, financial records, photographs, and travel itineraries. Missing or inconsistent paperwork is one of the most common reasons for application delays.
+                        Every embassy and consulate follows specific rules for passport validity, financial records,
+                        photographs, and travel itineraries. Missing or inconsistent paperwork is one of the most common
+                        reasons for application delays.
                     </p>
                     <p>
-                        Mahadev Travel Services helps travellers prepare complete, well-structured tourist visa files. Final visa decisions always rest with the respective embassy or consulate, and our role is to guide you through current requirements clearly and accurately.
+                        Mahadev Travel Services helps travellers prepare complete, well-structured tourist visa files.
+                        Final visa decisions always rest with the respective embassy or consulate, and our role is to
+                        guide you through current requirements clearly and accurately.
                     </p>
 
                     <div class="mts-card p-4 mt-4">
@@ -38,7 +44,8 @@ $activeMenu = 'tourist-visa';
                         <ul class="list-unstyled d-grid gap-2 mb-0">
                             <li class="d-flex gap-2">
                                 <i class="bi bi-check2-circle text-saffron mt-1" aria-hidden="true"></i>
-                                <span>Valid passport (typically with at least 6 months validity beyond return date and blank pages)</span>
+                                <span>Valid passport (typically with at least 6 months validity beyond return date and
+                                    blank pages)</span>
                             </li>
                             <li class="d-flex gap-2">
                                 <i class="bi bi-check2-circle text-saffron mt-1" aria-hidden="true"></i>
@@ -46,7 +53,8 @@ $activeMenu = 'tourist-visa';
                             </li>
                             <li class="d-flex gap-2">
                                 <i class="bi bi-check2-circle text-saffron mt-1" aria-hidden="true"></i>
-                                <span>Completed visa application form and signed cover letter explaining trip purpose</span>
+                                <span>Completed visa application form and signed cover letter explaining trip
+                                    purpose</span>
                             </li>
                             <li class="d-flex gap-2">
                                 <i class="bi bi-check2-circle text-saffron mt-1" aria-hidden="true"></i>
@@ -69,42 +77,31 @@ $activeMenu = 'tourist-visa';
                         <h3 class="h5 fw-bold mb-3 pb-2 border-bottom">Explore Tourist Visa</h3>
                         <div class="d-grid gap-2 mb-4">
                             <?php foreach ($touristVisaCountries as $country): ?>
-                                <div class="visa-country-row">
-                                    <div class="d-flex align-items-center gap-3">
-                                        <img
-                                            src="<?= htmlspecialchars($country['flag_image'], ENT_QUOTES, 'UTF-8') ?>"
-                                            alt="<?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?> flag"
-                                            class="visa-flag-img"
-                                            loading="lazy"
-                                        >
-                                        <span class="fw-semibold text-navy"><?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?></span>
-                                    </div>
-                                    <button
-                                        type="button"
-                                        class="btn btn-outline-navy btn-sm"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#enquiryModal"
-                                        data-service="Tourist Visa Assistance"
-                                        data-destination="<?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?>"
-                                    >
-                                        Enquire
-                                    </button>
+                            <div class="visa-country-row">
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="<?= htmlspecialchars($country['flag_image'], ENT_QUOTES, 'UTF-8') ?>"
+                                        alt="<?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?> flag"
+                                        class="visa-flag-img" loading="lazy">
+                                    <span
+                                        class="fw-semibold text-navy"><?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?></span>
                                 </div>
+                                <button type="button" class="btn btn-outline-navy btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#enquiryModal" data-service="Tourist Visa Assistance"
+                                    data-destination="<?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?>">
+                                    Enquire
+                                </button>
+                            </div>
                             <?php endforeach; ?>
                         </div>
 
-                        <button
-                            type="button"
-                            class="btn btn-saffron w-100 mb-3"
-                            data-bs-toggle="modal"
-                            data-bs-target="#enquiryModal"
-                            data-service="Tourist Visa Assistance"
-                        >
+                        <button type="button" class="btn btn-saffron w-100 mb-3" data-bs-toggle="modal"
+                            data-bs-target="#enquiryModal" data-service="Tourist Visa Assistance">
                             <i class="bi bi-passport me-2" aria-hidden="true"></i>Enquire for Another Country
                         </button>
                         <p class="small text-muted mb-0">
                             <i class="bi bi-info-circle me-1 text-navy" aria-hidden="true"></i>
-                            Note: Requirements vary by nationality and destination. We confirm applicable guidelines on enquiry.
+                            Note: Requirements vary by nationality and destination. We confirm applicable guidelines on
+                            enquiry.
                         </p>
                     </div>
                 </div>
@@ -112,7 +109,7 @@ $activeMenu = 'tourist-visa';
         </div>
     </section>
 
-    <section class="section-pad bg-ivory-alt">
+    <section class="section-pad bg-ivory">
         <div class="container">
             <div class="mb-4">
                 <span class="section-eyebrow">Destination Guidance</span>
@@ -122,33 +119,28 @@ $activeMenu = 'tourist-visa';
 
             <div class="row g-4">
                 <?php foreach ($touristVisaCountries as $country): ?>
-                    <div class="col-md-6 col-lg-4">
-                        <article class="mts-card h-100 p-4 d-flex flex-column">
-                            <div class="d-flex align-items-center gap-3 mb-3">
-                                <img
-                                    src="<?= htmlspecialchars($country['flag_image'], ENT_QUOTES, 'UTF-8') ?>"
-                                    alt="<?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?> flag"
-                                    class="visa-flag-img"
-                                    loading="lazy"
-                                >
-                                <div>
-                                    <h3 class="h5 fw-bold mb-0"><?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?></h3>
-                                    <span class="small text-saffron fw-semibold"><?= htmlspecialchars($country['visa_type'], ENT_QUOTES, 'UTF-8') ?></span>
-                                </div>
+                <div class="col-md-6 col-lg-4">
+                    <article class="mts-card h-100 p-4 d-flex flex-column">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <img src="<?= htmlspecialchars($country['flag_image'], ENT_QUOTES, 'UTF-8') ?>"
+                                alt="<?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?> flag"
+                                class="visa-flag-img" loading="lazy">
+                            <div>
+                                <h3 class="h5 fw-bold mb-0">
+                                    <?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?></h3>
+                                <span
+                                    class="small text-saffron fw-semibold"><?= htmlspecialchars($country['visa_type'], ENT_QUOTES, 'UTF-8') ?></span>
                             </div>
-                            <p class="text-muted small mb-4 flex-grow-1"><?= htmlspecialchars($country['notes'], ENT_QUOTES, 'UTF-8') ?></p>
-                            <button
-                                type="button"
-                                class="btn btn-outline-navy btn-sm align-self-start"
-                                data-bs-toggle="modal"
-                                data-bs-target="#enquiryModal"
-                                data-service="Tourist Visa Assistance"
-                                data-destination="<?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?>"
-                            >
-                                Enquire for <?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?>
-                            </button>
-                        </article>
-                    </div>
+                        </div>
+                        <p class="text-muted small mb-4 flex-grow-1">
+                            <?= htmlspecialchars($country['notes'], ENT_QUOTES, 'UTF-8') ?></p>
+                        <button type="button" class="btn btn-outline-navy btn-sm align-self-start"
+                            data-bs-toggle="modal" data-bs-target="#enquiryModal" data-service="Tourist Visa Assistance"
+                            data-destination="<?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?>">
+                            Enquire for <?= htmlspecialchars($country['name'], ENT_QUOTES, 'UTF-8') ?>
+                        </button>
+                    </article>
+                </div>
                 <?php endforeach; ?>
             </div>
         </div>
