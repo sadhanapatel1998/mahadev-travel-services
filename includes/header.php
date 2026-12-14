@@ -1,8 +1,47 @@
 <?php
 $siteName = $businessInfo['name'] ?? 'Mahadev Travel Services';
+$siteUrl = rtrim((string)($businessInfo['site_url'] ?? 'https://mahadevtravelservices.com'), '/');
 $resolvedTitle = $pageTitle ?? $siteName;
 $resolvedDescription = $metaDescription ?? ($businessInfo['tagline'] ?? '');
 $currentMenu = $activeMenu ?? '';
+
+$defaultKeywordsByMenu = [
+    'home' => 'Mahadev Travel Services, travel agency Delhi, tourist visa assistance, air ticketing, hotel booking, tour packages, passport assistance',
+    'about' => 'About Mahadev Travel Services, trusted travel agency, personal travel planning, visa and tour experts',
+    'tourist-visa' => 'tourist visa assistance, visa checklist guidance, international tourist visa, Dubai visa, Schengen visa, UK visa, USA visa',
+    'air-ticketing' => 'domestic air ticketing, international flight tickets, flight quote assistance, baggage clarity, flight booking India',
+    'hotel-booking' => 'hotel booking assistance, domestic hotels, international resorts, family hotel stays, Mahadev Travel Services',
+    'tour-packages' => 'domestic tour packages, international tour packages, Dubai tour, Thailand tour, Bali tour, Kerala package, Himachal tour',
+    'passport-assistance' => 'passport assistance, fresh passport application, passport renewal, Passport Seva Kendra checklist, re-issue passport',
+    'contact' => 'contact Mahadev Travel Services, travel enquiry, WhatsApp travel quote, Delhi travel agency office',
+];
+$resolvedKeywords = $metaKeywords ?? ($defaultKeywordsByMenu[$currentMenu] ?? 'Mahadev Travel Services, tourist visa, air ticketing, hotel booking, tour packages, passport assistance');
+$resolvedRobots = $metaRobots ?? 'index, follow';
+
+if (isset($canonicalUrl) && is_string($canonicalUrl) && $canonicalUrl !== '') {
+    $resolvedCanonical = $canonicalUrl;
+} else {
+    $scriptFile = basename((string)($_SERVER['SCRIPT_NAME'] ?? 'index.php'));
+    if ($scriptFile === 'index.php') {
+        $resolvedCanonical = $siteUrl . '/';
+    } else {
+        $resolvedCanonical = $siteUrl . '/' . $scriptFile;
+        $queryParts = [];
+        if ($scriptFile === 'tour-package.php' && !empty($_GET['slug'])) {
+            $queryParts['slug'] = (string)$_GET['slug'];
+        } elseif ($scriptFile === 'tour-packages.php' && !empty($_GET['category']) && in_array($_GET['category'], ['International', 'Domestic'], true)) {
+            $queryParts['category'] = (string)$_GET['category'];
+        }
+        if ($queryParts !== []) {
+            $resolvedCanonical .= '?' . http_build_query($queryParts);
+        }
+    }
+}
+
+$resolvedOgImage = $ogImage ?? ($siteUrl . '/assets/image/logo/mahadev-logo.png');
+if (strpos($resolvedOgImage, 'http') !== 0) {
+    $resolvedOgImage = $siteUrl . '/' . ltrim($resolvedOgImage, '/');
+}
 
 $phone = trim((string)($businessInfo['phone'] ?? ''));
 $whatsappRaw = trim((string)($businessInfo['whatsapp'] ?? ''));
@@ -19,6 +58,50 @@ $hasLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png');
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($resolvedTitle, ENT_QUOTES, 'UTF-8') ?></title>
     <meta name="description" content="<?= htmlspecialchars($resolvedDescription, ENT_QUOTES, 'UTF-8') ?>">
+    <meta name="keywords" content="<?= htmlspecialchars($resolvedKeywords, ENT_QUOTES, 'UTF-8') ?>">
+    <meta name="robots" content="<?= htmlspecialchars($resolvedRobots, ENT_QUOTES, 'UTF-8') ?>">
+    <meta name="author" content="<?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?>">
+    <meta name="publisher" content="<?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?>">
+    <link rel="canonical" href="<?= htmlspecialchars($resolvedCanonical, ENT_QUOTES, 'UTF-8') ?>">
+
+    <!-- Open Graph / Social Meta -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="og:title" content="<?= htmlspecialchars($resolvedTitle, ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="og:description" content="<?= htmlspecialchars($resolvedDescription, ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="og:url" content="<?= htmlspecialchars($resolvedCanonical, ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="og:image" content="<?= htmlspecialchars($resolvedOgImage, ENT_QUOTES, 'UTF-8') ?>">
+
+    <!-- Twitter Card Meta -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= htmlspecialchars($resolvedTitle, ENT_QUOTES, 'UTF-8') ?>">
+    <meta name="twitter:description" content="<?= htmlspecialchars($resolvedDescription, ENT_QUOTES, 'UTF-8') ?>">
+    <meta name="twitter:image" content="<?= htmlspecialchars($resolvedOgImage, ENT_QUOTES, 'UTF-8') ?>">
+
+    <!-- Structured Data (TravelAgency) -->
+    <?php
+    $schemaData = [
+        '@context' => 'https://schema.org',
+        '@type' => 'TravelAgency',
+        'name' => $siteName,
+        'url' => $siteUrl . '/',
+        'logo' => $siteUrl . '/assets/image/logo/mahadev-logo.png',
+        'description' => $businessInfo['description'] ?? $resolvedDescription,
+    ];
+    if ($phone !== '') {
+        $schemaData['telephone'] = $phone;
+    }
+    if ($email !== '') {
+        $schemaData['email'] = $email;
+    }
+    if (!empty($businessInfo['address'])) {
+        $schemaData['address'] = [
+            '@type' => 'PostalAddress',
+            'streetAddress' => $businessInfo['address'],
+        ];
+    }
+    ?>
+    <script type="application/ld+json"><?= json_encode($schemaData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
         crossorigin="anonymous">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"

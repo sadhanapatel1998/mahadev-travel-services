@@ -7,6 +7,7 @@
 $businessInfo = [
     'name' => 'Mahadev Travel Services',
     'short_name' => 'Mahadev Travel',
+    'site_url' => 'https://mahadevtravelservices.com',
     'tagline' => 'Thoughtful Travel Planning for Visas, Flights, Hotels, Passports & Curated Tours',
     'description' => 'Mahadev Travel Services is an enquiry-based travel agency helping individuals, families, and groups plan domestic and international journeys with personal guidance.',
     // Sample placeholder contact details (replace with verified client details before launch).

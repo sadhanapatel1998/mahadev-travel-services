@@ -19,6 +19,7 @@ if ($selectedPackage === null) {
     http_response_code(404);
     $pageTitle = 'Package Not Found | Mahadev Travel Services';
     $metaDescription = 'The requested tour package could not be found. Browse all available sample tour packages from Mahadev Travel Services.';
+    $metaRobots = 'noindex, nofollow';
     ?>
     <main id="main-content">
         <section class="page-banner">
@@ -61,6 +62,8 @@ if ($selectedPackage === null) {
 } else {
     $pageTitle = $selectedPackage['name'] . ' | Mahadev Travel Services';
     $metaDescription = $selectedPackage['summary'];
+    $metaKeywords = $selectedPackage['name'] . ', ' . $selectedPackage['destination'] . ', ' . $selectedPackage['category'] . ' Tour Package, Mahadev Travel Services';
+    $ogImage = $selectedPackage['image'];
     $prefillDestination = $selectedPackage['name'] . ' (' . $selectedPackage['destination'] . ')';
     ?>
     <main id="main-content">
