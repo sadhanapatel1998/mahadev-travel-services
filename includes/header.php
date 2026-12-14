@@ -29,7 +29,7 @@ $hasLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png');
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header class="site-header">
+    <div class="site-header-top">
         <!-- Top Bar: Split Curved Midnight-Navy Logo Block + Warm Cream Contact Area -->
         <div class="header-top-bar header-split-bar">
             <div class="header-navy-curve" aria-hidden="true">
@@ -138,9 +138,11 @@ $hasLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png');
                 </div>
             </div>
         </div>
+    </div>
 
+    <header class="site-header sticky-top">
         <!-- Bottom Bar: Navigation Links & Get a Quote CTA -->
-        <nav class="navbar navbar-expand-xl navbar-dark header-nav-bar sticky-top"
+        <nav class="navbar navbar-expand-xl navbar-dark header-nav-bar"
             aria-label="Primary Navigation">
             <div class="container">
                 <a class="navbar-brand d-xl-none py-0 me-2" href="index.php">

@@ -43,7 +43,7 @@ $hotelDestinations = [
                     </p>
                     <button
                         type="button"
-                        class="btn btn-saffron btn-lg mt-2"
+                        class="btn btn-saffron mt-2"
                         data-bs-toggle="modal"
                         data-bs-target="#enquiryModal"
                         data-service="Hotel Booking Assistance"
@@ -153,7 +153,7 @@ $hotelDestinations = [
                     <div class="col-lg-4 text-lg-end">
                         <button
                             type="button"
-                            class="btn btn-saffron btn-lg"
+                            class="btn btn-saffron"
                             data-bs-toggle="modal"
                             data-bs-target="#enquiryModal"
                             data-service="Hotel Booking Assistance"

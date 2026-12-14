@@ -77,7 +77,7 @@ $faqs = [
             <div class="text-center mt-5">
                 <button
                     type="button"
-                    class="btn btn-saffron btn-lg"
+                    class="btn btn-saffron"
                     data-bs-toggle="modal"
                     data-bs-target="#enquiryModal"
                     data-service="General Travel Enquiry"

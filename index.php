@@ -387,7 +387,7 @@ $heroSlides = [
                                 View All <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
                             </a>
                         </div>
-                        <div class="p-3 p-md-4 d-grid gap-3">
+                        <div class="p-3 p-md-4 d-flex flex-column gap-3">
                             <?php foreach (array_slice($internationalPackages, 0, 4) as $pkg): ?>
                             <a href="tour-package.php?slug=<?= urlencode($pkg['slug']) ?>"
                                 class="pkg-mini-row text-decoration-none">
@@ -432,7 +432,7 @@ $heroSlides = [
                                 View All <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
                             </a>
                         </div>
-                        <div class="p-3 p-md-4 d-grid gap-3">
+                        <div class="p-3 p-md-4 d-flex flex-column gap-3">
                             <?php foreach (array_slice($domesticPackages, 0, 4) as $pkg): ?>
                             <a href="tour-package.php?slug=<?= urlencode($pkg['slug']) ?>"
                                 class="pkg-mini-row text-decoration-none">
@@ -632,7 +632,7 @@ $heroSlides = [
                             Review your travel details &amp; send directly on WhatsApp or via Contact form.
                         </p>
                         <div class="d-grid gap-2">
-                            <button type="button" class="btn btn-navy btn-lg rounded-pill" data-bs-toggle="modal"
+                            <button type="button" class="btn btn-navy rounded-pill" data-bs-toggle="modal"
                                 data-bs-target="#enquiryModal" data-service="General Travel Enquiry">
                                 Get a Quote <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
                             </button>

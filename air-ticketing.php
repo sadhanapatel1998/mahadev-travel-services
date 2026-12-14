@@ -155,7 +155,7 @@ $flightRoutes = [
                     <div class="col-lg-4 text-lg-end">
                         <button
                             type="button"
-                            class="btn btn-saffron btn-lg"
+                            class="btn btn-saffron"
                             data-bs-toggle="modal"
                             data-bs-target="#enquiryModal"
                             data-service="Air Ticketing"
