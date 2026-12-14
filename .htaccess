@@ -1,7 +1,9 @@
 # ------------------------------------------------------------------------------
-# Apache Configuration for HIH Designs Website
-# Fully compatible with both Local Development (subdirectories) and Live (root/domain)
+# Apache Configuration for Mahadev Travel Services
+# Compatible with both Local Development (subdirectories) and Live (root domain)
 # ------------------------------------------------------------------------------
+
+AddDefaultCharset UTF-8
 
 # Disable directory browsing & MultiViews
 Options -Indexes -MultiViews +FollowSymLinks
@@ -12,36 +14,31 @@ DirectoryIndex index.php index.html
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # 1. Block access to hidden files and folders (e.g. .git, .env)
+    # 1. Block access to hidden files and folders (e.g. .git, .env, .htaccess)
     RewriteCond %{SCRIPT_FILENAME} -d [OR]
     RewriteCond %{SCRIPT_FILENAME} -f
-    RewriteRule "(^|/)\." - [F]
+    RewriteRule "(^|/)\." - [F,L]
 
-    # 2. Redirect direct requests for /index.php to / (or subdirectory root)
+    # 2. Block direct browser access to internal PHP includes, layout, and setup scripts
+    RewriteRule ^(includes/|layout\.php$|download-images\.php$) - [F,L,NC]
+
+    # 3. Redirect direct requests for /index.php to / (or subdirectory root)
     RewriteCond %{REQUEST_METHOD} !POST
-    RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s(.*)/index\.php [NC]
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s(.*)/index\.php(\?[^\s]*)?\s [NC]
     RewriteRule ^ %1/ [R=301,L]
 
-    # 3. External 301 Redirect: Browser requests any /path/filename.php directly
-    # Redirects to /path/filename without .php (preserves query strings)
-    RewriteCond %{REQUEST_METHOD} !POST
-    RewriteCond %{THE_REQUEST} !/index\.php [NC]
-    RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s([^.?]+)\.php(\?[^\s]*)?\s [NC]
-    RewriteRule ^ %1 [R=301,L,NE]
-
-    # 4. Internal Rewrite: Request is /filename (not a directory or existing file)
-    # Check if filename.php exists and serve it transparently
+    # 4. Internal Rewrite: Serve extensionless URLs (e.g. /about -> about.php)
+    # Keeps both .php URLs (used by sitemap.xml/canonical) and clean URLs working without redirect loops
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME}.php -f
     RewriteRule ^(.*?)/?$ $1.php [L,QSA]
-
 </IfModule>
 
 # ------------------------------------------------------------------------------
-# Security: Deny direct access to sensitive files
+# Security: Deny direct access to sensitive & non-public files
 # ------------------------------------------------------------------------------
-<FilesMatch "(^\.|composer\.json|package\.json|\.lock$|data\.php$)">
+<FilesMatch "(^\.|composer\.json|package\.json|\.lock$|README\.md$|^(data|header|footer|layout|download-images)\.php$)">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
@@ -52,10 +49,20 @@ DirectoryIndex index.php index.html
 </FilesMatch>
 
 # ------------------------------------------------------------------------------
+# Security Headers
+# ------------------------------------------------------------------------------
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# ------------------------------------------------------------------------------
 # Performance: Gzip Compression
 # ------------------------------------------------------------------------------
 <IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/markdown
     AddOutputFilterByType DEFLATE application/javascript application/x-javascript text/javascript
     AddOutputFilterByType DEFLATE application/json application/xml image/svg+xml
     AddOutputFilterByType DEFLATE font/ttf font/otf font/woff font/woff2 application/font-woff application/font-woff2
@@ -68,6 +75,9 @@ DirectoryIndex index.php index.html
     ExpiresActive On
     ExpiresDefault "access plus 1 month"
     ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType text/plain "access plus 1 day"
+    ExpiresByType text/xml "access plus 1 day"
+    ExpiresByType application/xml "access plus 1 day"
     ExpiresByType text/css "access plus 1 year"
     ExpiresByType text/javascript "access plus 1 year"
     ExpiresByType application/javascript "access plus 1 year"

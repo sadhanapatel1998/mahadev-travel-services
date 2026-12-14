@@ -48,6 +48,8 @@ $whatsappRaw = trim((string)($businessInfo['whatsapp'] ?? ''));
 $whatsappDigits = preg_replace('/\D+/', '', $whatsappRaw);
 $email = trim((string)($businessInfo['email'] ?? ''));
 $officeHours = trim((string)($businessInfo['office_hours'] ?? ''));
+$facebookUrl = trim((string)($businessInfo['facebook'] ?? ''));
+$instagramUrl = trim((string)($businessInfo['instagram'] ?? ''));
 $hasLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png');
 ?>
 <!DOCTYPE html>
@@ -109,6 +111,10 @@ $hasLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png');
             'streetAddress' => $businessInfo['address'],
         ];
     }
+    $sameAsLinks = array_values(array_filter([$facebookUrl, $instagramUrl]));
+    if ($sameAsLinks !== []) {
+        $schemaData['sameAs'] = $sameAsLinks;
+    }
     ?>
     <script type="application/ld+json">
     <?= json_encode($schemaData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>
@@ -130,12 +136,12 @@ $hasLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png');
                 <svg class="header-wave-svg" viewBox="0 0 120 100" preserveAspectRatio="none"
                     xmlns="http://www.w3.org/2000/svg">
                     <path d="M0,0 L120,0 C55,0 65,90 15,100 L0,100 Z" fill="#071832" />
-                </svg> thoda ise aur curve kro
+                </svg>
             </div>
 
             <div class="container position-relative z-2">
                 <div class="row align-items-center g-2 g-lg-3">
-                    <div class="col-12 col-xl-4 d-none d-xl-flex align-items-center justify-content-start">
+                    <div class="col-12 col-xl-3 d-none d-xl-flex align-items-center justify-content-start">
                         <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none py-1"
                             href="index.php">
                             <?php if ($hasLogoFile): ?>
@@ -170,9 +176,9 @@ $hasLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png');
                         </svg>
                     </div>
 
-                    <div class="col-12 col-xl-8">
+                    <div class="col-12 col-xl-9">
                         <div
-                            class="header-contact-group d-flex flex-wrap align-items-center justify-content-center justify-content-xl-end gap-2 gap-xl-3">
+                            class="header-contact-group d-flex flex-wrap flex-xl-nowrap align-items-center justify-content-center justify-content-xl-end gap-2 gap-xl-2 gap-xxl-3">
                             <?php if ($phone !== ''): ?>
                             <a href="tel:<?= htmlspecialchars(preg_replace('/\s+/', '', $phone), ENT_QUOTES, 'UTF-8') ?>"
                                 class="header-contact-pill text-decoration-none">
@@ -226,6 +232,28 @@ $hasLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png');
                                 </span>
                             </a>
                             <?php endif; ?>
+
+                            <?php if ($facebookUrl !== '' || $instagramUrl !== ''): ?>
+                            <div class="mts-social-links header-social-links d-flex align-items-center gap-2"
+                                aria-label="Social Media">
+                                <?php if ($facebookUrl !== ''): ?>
+                                <a href="<?= htmlspecialchars($facebookUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank"
+                                    rel="noopener noreferrer" class="mts-social-btn mts-social-fb"
+                                    aria-label="Follow <?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?> on Facebook"
+                                    title="Facebook">
+                                    <i class="bi bi-facebook" aria-hidden="true"></i>
+                                </a>
+                                <?php endif; ?>
+                                <?php if ($instagramUrl !== ''): ?>
+                                <a href="<?= htmlspecialchars($instagramUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank"
+                                    rel="noopener noreferrer" class="mts-social-btn mts-social-ig"
+                                    aria-label="Follow <?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?> on Instagram"
+                                    title="Instagram">
+                                    <i class="bi bi-instagram" aria-hidden="true"></i>
+                                </a>
+                                <?php endif; ?>
+                            </div>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>
@@ -238,14 +266,9 @@ $hasLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png');
         <nav class="navbar navbar-expand-xl navbar-dark header-nav-bar" aria-label="Primary Navigation">
             <div class="container">
                 <a class="navbar-brand d-xl-none py-0 me-2" href="index.php">
-                    <?php if ($hasLogoFile): ?>
                     <img src="assets/image/logo/mahadev-logo.png"
-                        alt="<?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?> logo" class="mobile-nav-logo-img">
-                    <?php else: ?>
-                    <span
-                        class="fw-bold text-white small"><?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?></span>
-                    <?php endif; ?>
-                </a>
+                        alt="Mahadev Travels Services Logo" class="mobile-nav-logo-img">                
+                    </a>
 
                 <div class="d-flex align-items-center gap-2 order-xl-3 ms-auto ms-xl-0">
                     <button type="button" class="btn btn-saffron rounded-pill btn-quote-nav" data-bs-toggle="modal"
@@ -380,10 +403,78 @@ $hasLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png');
                         </ul>
 
                         <div class="d-xl-none pt-3 border-top border-warning border-opacity-25">
-                            <button type="button" class="btn btn-saffron w-100 rounded-pill" data-bs-toggle="modal"
+                            <button type="button" class="btn btn-saffron w-100 rounded-pill mb-3" data-bs-toggle="modal"
                                 data-bs-target="#enquiryModal" data-service="General Travel Enquiry">
                                 <i class="bi bi-chat-dots-fill me-1" aria-hidden="true"></i>Get a Quote
                             </button>
+
+                            <?php if ($phone !== '' || $whatsappDigits !== '' || $email !== '' || $officeHours !== ''): ?>
+                            <div class="mts-offcanvas-contact">
+                                <span class="mts-offcanvas-label">Contact Info</span>
+                                <ul class="list-unstyled d-grid gap-2 mb-0 mt-2">
+                                    <?php if ($phone !== ''): ?>
+                                    <li>
+                                        <a href="tel:<?= htmlspecialchars(preg_replace('/\s+/', '', $phone), ENT_QUOTES, 'UTF-8') ?>"
+                                            class="mts-offcanvas-contact-link">
+                                            <i class="bi bi-telephone-fill text-saffron-light" aria-hidden="true"></i>
+                                            <span><?= htmlspecialchars($phone, ENT_QUOTES, 'UTF-8') ?></span>
+                                        </a>
+                                    </li>
+                                    <?php endif; ?>
+                                    <?php if ($whatsappDigits !== ''): ?>
+                                    <li>
+                                        <a href="https://wa.me/<?= htmlspecialchars($whatsappDigits, ENT_QUOTES, 'UTF-8') ?>"
+                                            target="_blank" rel="noopener noreferrer"
+                                            class="mts-offcanvas-contact-link">
+                                            <i class="bi bi-whatsapp text-success" aria-hidden="true"></i>
+                                            <span><?= htmlspecialchars($whatsappRaw, ENT_QUOTES, 'UTF-8') ?></span>
+                                        </a>
+                                    </li>
+                                    <?php endif; ?>
+                                    <?php if ($email !== ''): ?>
+                                    <li>
+                                        <a href="mailto:<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>"
+                                            class="mts-offcanvas-contact-link">
+                                            <i class="bi bi-envelope-fill text-saffron-light" aria-hidden="true"></i>
+                                            <span><?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?></span>
+                                        </a>
+                                    </li>
+                                    <?php endif; ?>
+                                    <?php if ($officeHours !== ''): ?>
+                                    <li class="mts-offcanvas-contact-link">
+                                        <i class="bi bi-clock-fill text-saffron-light" aria-hidden="true"></i>
+                                        <span><?= htmlspecialchars($officeHours, ENT_QUOTES, 'UTF-8') ?></span>
+                                    </li>
+                                    <?php endif; ?>
+                                </ul>
+                            </div>
+                            <?php endif; ?>
+
+                            <?php if ($facebookUrl !== '' || $instagramUrl !== ''): ?>
+                            <div
+                                class="d-flex align-items-center justify-content-between gap-2 mt-3 pt-3 border-top border-warning border-opacity-25">
+                                <span class="mts-offcanvas-label mb-0">Follow Us</span>
+                                <div class="d-flex align-items-center gap-2">
+                                    <?php if ($facebookUrl !== ''): ?>
+                                    <a href="<?= htmlspecialchars($facebookUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank"
+                                        rel="noopener noreferrer" class="mts-social-btn mts-social-fb footer-social-btn"
+                                        aria-label="Follow <?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?> on Facebook"
+                                        title="Facebook">
+                                        <i class="bi bi-facebook" aria-hidden="true"></i>
+                                    </a>
+                                    <?php endif; ?>
+                                    <?php if ($instagramUrl !== ''): ?>
+                                    <a href="<?= htmlspecialchars($instagramUrl, ENT_QUOTES, 'UTF-8') ?>"
+                                        target="_blank" rel="noopener noreferrer"
+                                        class="mts-social-btn mts-social-ig footer-social-btn"
+                                        aria-label="Follow <?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?> on Instagram"
+                                        title="Instagram">
+                                        <i class="bi bi-instagram" aria-hidden="true"></i>
+                                    </a>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>

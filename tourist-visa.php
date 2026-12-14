@@ -96,7 +96,7 @@ $activeMenu = 'tourist-visa';
 
                         <button type="button" class="btn btn-saffron w-100 mb-3" data-bs-toggle="modal"
                             data-bs-target="#enquiryModal" data-service="Tourist Visa Assistance">
-                            <i class="bi bi-passport me-2" aria-hidden="true"></i>Enquire for Another Country
+                            <i class="bi bi-passport me-2" aria-hidden="true"></i>Other Country Enquiry
                         </button>
                         <p class="small text-muted mb-0">
                             <i class="bi bi-info-circle me-1 text-navy" aria-hidden="true"></i>

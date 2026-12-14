@@ -84,7 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <h2 class="h4 fw-bold mb-3">Agency Contact Details</h2>
 
                         <?php if ($hasAnyContact): ?>
-                            <ul class="list-unstyled d-grid gap-3 mb-0">
+                            <ul class="list-unstyled d-flex flex-column gap-3 mb-0 contact-details-list">
                                 <?php if ($phone !== ''): ?>
                                     <li class="d-flex gap-3">
                                         <span class="service-icon-box flex-shrink-0" aria-hidden="true">
@@ -157,6 +157,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 <p class="small text-muted mb-0">
                                     Phone, WhatsApp, email, and office address will appear here automatically once configured in <code>includes/data.php</code>.
                                 </p>
+                            </div>
+                        <?php endif; ?>
+
+                        <?php
+                        $contactFacebook = trim((string)($businessInfo['facebook'] ?? ''));
+                        $contactInstagram = trim((string)($businessInfo['instagram'] ?? ''));
+                        ?>
+                        <?php if ($contactFacebook !== '' || $contactInstagram !== ''): ?>
+                            <div class="mt-4 pt-3 border-top">
+                                <strong class="d-block small text-uppercase text-muted mb-2" style="letter-spacing: 0.06em;">Follow Us</strong>
+                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                    <?php if ($contactFacebook !== ''): ?>
+                                        <a href="<?= htmlspecialchars($contactFacebook, ENT_QUOTES, 'UTF-8') ?>"
+                                            target="_blank" rel="noopener noreferrer"
+                                            class="mts-social-pill mts-social-fb text-decoration-none">
+                                            <i class="bi bi-facebook" aria-hidden="true"></i>
+                                            <span>Facebook</span>
+                                        </a>
+                                    <?php endif; ?>
+                                    <?php if ($contactInstagram !== ''): ?>
+                                        <a href="<?= htmlspecialchars($contactInstagram, ENT_QUOTES, 'UTF-8') ?>"
+                                            target="_blank" rel="noopener noreferrer"
+                                            class="mts-social-pill mts-social-ig text-decoration-none">
+                                            <i class="bi bi-instagram" aria-hidden="true"></i>
+                                            <span>Instagram</span>
+                                        </a>
+                                    <?php endif; ?>
+                                </div>
                             </div>
                         <?php endif; ?>
                     </div>

@@ -7,6 +7,8 @@ $whatsappDigits = preg_replace('/\D+/', '', $whatsappRaw);
 $email = trim((string) ($businessInfo['email'] ?? ''));
 $address = trim((string) ($businessInfo['address'] ?? ''));
 $officeHours = trim((string) ($businessInfo['office_hours'] ?? ''));
+$facebookUrl = trim((string) ($businessInfo['facebook'] ?? ''));
+$instagramUrl = trim((string) ($businessInfo['instagram'] ?? ''));
 $hasContactInfo = ($phone !== '' || $whatsappDigits !== '' || $email !== '' || $address !== '' || $officeHours !== '');
 $isWhatsappConfigured = ($whatsappDigits !== '');
 $hasFooterLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.png');
@@ -16,22 +18,39 @@ $hasFooterLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.p
         <div class="row g-4 pb-4 border-bottom border-light border-opacity-10">
             <div class="col-lg-4 col-md-6">
                 <a href="index.php" class="d-inline-block text-decoration-none mb-3">
-                    <?php if ($hasFooterLogoFile): ?>
-                        <img src="assets/image/logo/mahadev-logo.png"
-                            alt="<?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?> logo" class="footer-logo-img">
-                    <?php else: ?>
-                        <span
-                            class="h5 mb-0 text-white fw-bold"><?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?></span>
-                    <?php endif; ?>
+                    <img src="assets/image/logo/mahadev-logo.png" alt="Mahadev Travels Services Logo"
+                         class="footer-logo-img">
                 </a>
                 <p class="footer-muted mb-3">
                     <?= htmlspecialchars($siteDesc, ENT_QUOTES, 'UTF-8') ?>
                 </p>
-                <button type="button" class="btn btn-saffron btn-sm" data-bs-toggle="modal"
-                    data-bs-target="#enquiryModal" data-service="General Travel Enquiry">
-                    <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
-                    <span>Get a Quote</span>
-                </button>
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <button type="button" class="btn btn-saffron btn-sm" data-bs-toggle="modal"
+                        data-bs-target="#enquiryModal" data-service="General Travel Enquiry">
+                        <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
+                        <span>Get a Quote</span>
+                    </button>
+                    <?php if ($facebookUrl !== '' || $instagramUrl !== ''): ?>
+                        <div class="mts-social-links d-flex align-items-center gap-2" aria-label="Social Media">
+                            <?php if ($facebookUrl !== ''): ?>
+                                <a href="<?= htmlspecialchars($facebookUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank"
+                                    rel="noopener noreferrer" class="mts-social-btn mts-social-fb footer-social-btn"
+                                    aria-label="Follow <?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?> on Facebook"
+                                    title="Facebook">
+                                    <i class="bi bi-facebook" aria-hidden="true"></i>
+                                </a>
+                            <?php endif; ?>
+                            <?php if ($instagramUrl !== ''): ?>
+                                <a href="<?= htmlspecialchars($instagramUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank"
+                                    rel="noopener noreferrer" class="mts-social-btn mts-social-ig footer-social-btn"
+                                    aria-label="Follow <?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?> on Instagram"
+                                    title="Instagram">
+                                    <i class="bi bi-instagram" aria-hidden="true"></i>
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
             </div>
 
             <div class="col-lg-2 col-md-6">
@@ -117,8 +136,8 @@ $hasFooterLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.p
             <p class="mb-0 text-white">
                 &copy; <?= date('Y') ?> <?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?>.
                 All rights reserved. Developed by
-                <a href="https://hoverbusinessservices.com/" class="text-white text-decoration-underline" target="_blank"
-                    rel="noopener noreferrer">Hover Business Services LLP</a>.
+                <a href="https://hoverbusinessservices.com/" class="text-white text-decoration-underline"
+                    target="_blank" rel="noopener noreferrer">Hover Business Services LLP</a>.
             </p>
             <div class="d-flex flex-wrap gap-3 align-items-center">
                 <a href="https://maps.app.goo.gl/K5zC1y4DYFpQdDwf9" class="footer-legal-link" target="_blank"
@@ -232,6 +251,30 @@ $hasFooterLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.p
         </div>
     </div>
 </div>
+
+<?php if ($phone !== '' || $whatsappDigits !== ''): ?>
+    <div class="mts-floating-actions" aria-label="Quick Contact Actions">
+        <?php if ($phone !== ''): ?>
+            <a href="tel:<?= htmlspecialchars(preg_replace('/\s+/', '', $phone), ENT_QUOTES, 'UTF-8') ?>"
+                class="mts-float-btn mts-float-call" aria-label="Call <?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?>"
+                title="Call Us: <?= htmlspecialchars($phone, ENT_QUOTES, 'UTF-8') ?>">
+                <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+            </a>
+        <?php endif; ?>
+        <?php if ($whatsappDigits !== ''): ?>
+            <a href="https://wa.me/<?= htmlspecialchars($whatsappDigits, ENT_QUOTES, 'UTF-8') ?>" target="_blank"
+                rel="noopener noreferrer" class="mts-float-btn mts-float-whatsapp"
+                aria-label="Chat on WhatsApp with <?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?>"
+                title="WhatsApp Us: <?= htmlspecialchars($whatsappRaw, ENT_QUOTES, 'UTF-8') ?>">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+            </a>
+        <?php endif; ?>
+        <button type="button" id="scrollToTopBtn" class="mts-float-btn mts-float-top" aria-label="Scroll to top"
+            title="Back to Top">
+            <i class="bi bi-arrow-up" aria-hidden="true"></i>
+        </button>
+    </div>
+<?php endif; ?>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous">
 </script>

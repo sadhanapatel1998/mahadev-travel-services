@@ -584,6 +584,33 @@
         typeActiveSlide();
     }
 
+    /**
+     * Floating Scroll-to-Top button visibility and smooth scroll behaviour.
+     */
+    function initScrollToTop() {
+        var btn = document.getElementById('scrollToTopBtn');
+        if (!btn) {
+            return;
+        }
+
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function toggleVisibility() {
+            var scrolled = window.scrollY || document.documentElement.scrollTop || 0;
+            btn.classList.toggle('is-visible', scrolled > 280);
+        }
+
+        window.addEventListener('scroll', toggleVisibility, { passive: true });
+        toggleVisibility();
+
+        btn.addEventListener('click', function () {
+            window.scrollTo({
+                top: 0,
+                behavior: reducedMotion ? 'auto' : 'smooth'
+            });
+        });
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
         initEnquiryModalPrefill();
         initEnquiryForms();
@@ -593,5 +620,6 @@
         initHorizontalSliders();
         initMobileSubmenus();
         initHeroTypewriterSlider();
+        initScrollToTop();
     });
 })();

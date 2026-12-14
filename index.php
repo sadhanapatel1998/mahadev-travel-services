@@ -490,7 +490,7 @@ $heroSlides = [
     ?>
 
     <section class="section-pad visa-gold-section" aria-labelledby="visa-strip-heading">
-        <img src="<?= htmlspecialchars(mts_asset_image('assets/image/hero/tajmahal-image.jpg', 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1600&q=80'), ENT_QUOTES, 'UTF-8') ?>"
+        <img src="<?= htmlspecialchars(mts_asset_image('assets/image/hero/tajmahal-image.jpg', 'assets/image/hero/tajmahal-image.jpg'), ENT_QUOTES, 'UTF-8') ?>"
             alt="" class="visa-gold-bg-img" aria-hidden="true" loading="lazy">
         <div class="visa-gold-overlay" aria-hidden="true"></div>
         <div class="container text-center mb-4 position-relative z-2">
