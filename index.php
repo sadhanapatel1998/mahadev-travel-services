@@ -90,7 +90,12 @@ $heroSlides = [
     <section class="" aria-label="Quick travel enquiry">
         <div class="container">
             <div class="hero-quick-bar p-3 p-lg-4" data-aos-anim="zoom-in">
-                <form id="heroQuickEnquiryForm" class="row g-3 align-items-end">
+                <form
+                    id="heroQuickEnquiryForm"
+                    class="row g-3 align-items-end"
+                    toolname="quick_travel_enquiry"
+                    tooldescription="Select a travel service and destination to open the Mahadev Travel Services quote enquiry form."
+                >
                     <div class="col-md-4">
                         <label for="quickEnquiryService"
                             class="form-label fw-semibold small text-navy mb-1">Service</label>

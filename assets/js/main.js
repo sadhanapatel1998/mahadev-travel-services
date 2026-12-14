@@ -67,11 +67,10 @@
     }
 
     /**
-     * Validate mobile number (7 to 15 digits after stripping formatting characters).
+     * Validate a 10-digit Indian mobile number starting with 6, 7, 8, or 9.
      */
     function isValidMobile(value) {
-        var digits = value.replace(/\D+/g, '');
-        return digits.length >= 7 && digits.length <= 15;
+        return /^[6-9]\d{9}$/.test(value.trim());
     }
 
     /**
@@ -83,7 +82,7 @@
             'I would like to make a travel enquiry:',
             '',
             'Name: ' + payload.name,
-            'Mobile: ' + payload.mobile,
+            'Mobile: +91 ' + payload.mobile,
             'Service: ' + payload.service
         ];
 
@@ -110,10 +109,14 @@
             var mobileInput = form.querySelector('input[name="mobile"]');
             if (mobileInput) {
                 mobileInput.addEventListener('input', function () {
-                    if (mobileInput.value.trim() === '' || isValidMobile(mobileInput.value)) {
+                    var digitsOnly = mobileInput.value.replace(/\D+/g, '').slice(0, 10);
+                    if (mobileInput.value !== digitsOnly) {
+                        mobileInput.value = digitsOnly;
+                    }
+                    if (digitsOnly === '' || isValidMobile(digitsOnly)) {
                         mobileInput.setCustomValidity('');
                     } else {
-                        mobileInput.setCustomValidity('Please enter a valid mobile number (7 to 15 digits).');
+                        mobileInput.setCustomValidity('Please enter a valid 10-digit Indian mobile number');
                     }
                 });
             }
@@ -127,8 +130,9 @@
                 }
 
                 if (mobileInput) {
+                    mobileInput.value = mobileInput.value.replace(/\D+/g, '').slice(0, 10);
                     if (!isValidMobile(mobileInput.value)) {
-                        mobileInput.setCustomValidity('Please enter a valid mobile number (7 to 15 digits).');
+                        mobileInput.setCustomValidity('Please enter a valid 10-digit Indian mobile number');
                     } else {
                         mobileInput.setCustomValidity('');
                     }

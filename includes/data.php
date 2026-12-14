@@ -997,3 +997,13 @@ foreach ($tourPackages as &$pkgItem) {
 }
 unset($pkgItem);
 
+if (!function_exists('mts_is_valid_indian_mobile')) {
+    /**
+     * Validate a 10-digit Indian mobile number starting with 6, 7, 8, or 9.
+     */
+    function mts_is_valid_indian_mobile(string $mobile): bool
+    {
+        return preg_match('/^[6-9]\d{9}$/', trim($mobile)) === 1;
+    }
+}
+

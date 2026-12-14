@@ -1,0 +1,19 @@
+# Mahadev Travel Services
+
+> Enquiry-based travel agency helping individuals, families, and groups plan domestic and international journeys with personal guidance over phone and WhatsApp.
+
+## Core Services
+- [Tourist Visa Assistance](https://mahadevtravelservices.com/tourist-visa.php): Document checklists, form guidance, and appointment preparation for international tourist visas.
+- [Air Ticketing](https://mahadevtravelservices.com/air-ticketing.php): Domestic and international flight route comparisons, baggage clarity, and fare quotes.
+- [Domestic Flight Tickets](https://mahadevtravelservices.com/domestic-flight-tickets.php): Flight options across major Indian cities and holiday sectors.
+- [International Flight Tickets](https://mahadevtravelservices.com/international-flight-tickets.php): Global airline routing, layover guidance, and baggage rules.
+- [Hotel Booking Assistance](https://mahadevtravelservices.com/hotel-booking.php): Shortlisting 3-star, 4-star, and 5-star stays matched to location and travel dates.
+- [Domestic & International Tour Packages](https://mahadevtravelservices.com/tour-packages.php): Customisable sample itineraries across India and popular global destinations.
+- [Passport Assistance](https://mahadevtravelservices.com/passport-assistance.php): Guidance for fresh passport applications, renewals, and Passport Seva Kendra document checklists.
+
+## Key Pages
+- [Home](https://mahadevtravelservices.com/): Overview of services, featured packages, visa destinations, and quick quote enquiry.
+- [About Us](https://mahadevtravelservices.com/about.php): Agency overview, traveller profiles served, and FAQs.
+- [Contact Us](https://mahadevtravelservices.com/contact.php): Office location map, contact details, and WhatsApp travel enquiry form.
+- [FAQs](https://mahadevtravelservices.com/faq.php): Common questions about enquiries, customisable packages, and visa/passport support.
+- [Sitemap](https://mahadevtravelservices.com/sitemap.xml): Full XML index of all public pages and tour package detail URLs.

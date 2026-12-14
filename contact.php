@@ -14,6 +14,53 @@ $address = trim((string)($businessInfo['address'] ?? ''));
 $officeHours = trim((string)($businessInfo['office_hours'] ?? ''));
 $hasAnyContact = ($phone !== '' || $whatsappDigits !== '' || $email !== '' || $address !== '' || $officeHours !== '');
 $isWhatsappConfigured = ($whatsappDigits !== '');
+
+$contactErrors = [];
+$contactFormData = [
+    'name' => '',
+    'mobile' => '',
+    'service' => '',
+    'destination' => '',
+    'message' => '',
+];
+$contactServerWhatsappUrl = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $contactFormData['name'] = trim((string)($_POST['name'] ?? ''));
+    $contactFormData['mobile'] = trim((string)($_POST['mobile'] ?? ''));
+    $contactFormData['service'] = trim((string)($_POST['service'] ?? ''));
+    $contactFormData['destination'] = trim((string)($_POST['destination'] ?? ''));
+    $contactFormData['message'] = trim((string)($_POST['message'] ?? ''));
+
+    if ($contactFormData['name'] === '') {
+        $contactErrors['name'] = 'Please enter your full name.';
+    }
+    if (!mts_is_valid_indian_mobile($contactFormData['mobile'])) {
+        $contactErrors['mobile'] = 'Please enter a valid 10-digit Indian mobile number';
+    }
+    if ($contactFormData['service'] === '') {
+        $contactErrors['service'] = 'Please select the service you need.';
+    }
+    if ($contactFormData['message'] === '') {
+        $contactErrors['message'] = 'Please enter a brief message about your travel enquiry.';
+    }
+
+    if ($contactErrors === [] && $isWhatsappConfigured) {
+        $waLines = [
+            'Hello Mahadev Travel Services,',
+            'I would like to make a travel enquiry:',
+            '',
+            'Name: ' . $contactFormData['name'],
+            'Mobile: +91 ' . $contactFormData['mobile'],
+            'Service: ' . $contactFormData['service'],
+        ];
+        if ($contactFormData['destination'] !== '') {
+            $waLines[] = 'Destination / Package: ' . $contactFormData['destination'];
+        }
+        $waLines[] = 'Message: ' . $contactFormData['message'];
+        $contactServerWhatsappUrl = 'https://wa.me/' . rawurlencode($whatsappDigits) . '?text=' . rawurlencode(implode("\n", $waLines));
+    }
+}
 ?>
 <main id="main-content">
     <section class="page-banner">
@@ -25,7 +72,6 @@ $isWhatsappConfigured = ($whatsappDigits !== '');
                 </ol>
             </nav>
             <h1>Contact Mahadev Travel Services</h1>
-            <p class="lead">Send a general travel enquiry or reach out using our available contact channels.</p>
         </div>
     </section>
 
@@ -135,8 +181,12 @@ $isWhatsappConfigured = ($whatsappDigits !== '');
 
                         <form
                             id="contactEnquiryForm"
-                            class="js-whatsapp-enquiry-form"
+                            method="post"
+                            action="contact.php"
+                            class="js-whatsapp-enquiry-form<?= $contactErrors !== [] ? ' was-validated' : '' ?>"
                             data-whatsapp="<?= htmlspecialchars($whatsappDigits, ENT_QUOTES, 'UTF-8') ?>"
+                            toolname="contact_travel_enquiry"
+                            tooldescription="Submit a travel enquiry to Mahadev Travel Services via WhatsApp with name, mobile number, service, destination, and travel dates."
                             novalidate
                         >
                             <div class="row g-3">
@@ -144,29 +194,36 @@ $isWhatsappConfigured = ($whatsappDigits !== '');
                                     <label for="contactEnquiryName" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
                                     <input
                                         type="text"
-                                        class="form-control"
+                                        class="form-control<?= isset($contactErrors['name']) ? ' is-invalid' : '' ?>"
                                         id="contactEnquiryName"
                                         name="name"
                                         autocomplete="name"
+                                        value="<?= htmlspecialchars($contactFormData['name'], ENT_QUOTES, 'UTF-8') ?>"
                                         placeholder="Enter your full name"
                                         required
                                     >
-                                    <div class="invalid-feedback">Please enter your full name.</div>
+                                    <div class="invalid-feedback"><?= htmlspecialchars($contactErrors['name'] ?? 'Please enter your full name.', ENT_QUOTES, 'UTF-8') ?></div>
                                 </div>
 
                                 <div class="col-md-6">
                                     <label for="contactEnquiryMobile" class="form-label fw-semibold">Mobile Number <span class="text-danger">*</span></label>
-                                    <input
-                                        type="tel"
-                                        class="form-control"
-                                        id="contactEnquiryMobile"
-                                        name="mobile"
-                                        autocomplete="tel"
-                                        inputmode="tel"
-                                        placeholder="e.g., +91 98765 43210"
-                                        required
-                                    >
-                                    <div class="invalid-feedback">Please enter a valid mobile number (7 to 15 digits).</div>
+                                    <div class="input-group has-validation">
+                                        <span class="input-group-text fw-semibold text-navy bg-ivory">+91</span>
+                                        <input
+                                            type="text"
+                                            class="form-control<?= isset($contactErrors['mobile']) ? ' is-invalid' : '' ?>"
+                                            id="contactEnquiryMobile"
+                                            name="mobile"
+                                            autocomplete="tel-national"
+                                            inputmode="numeric"
+                                            maxlength="10"
+                                            pattern="[6-9][0-9]{9}"
+                                            value="<?= htmlspecialchars($contactFormData['mobile'], ENT_QUOTES, 'UTF-8') ?>"
+                                            placeholder="9876543210"
+                                            required
+                                        >
+                                        <div class="invalid-feedback"><?= htmlspecialchars($contactErrors['mobile'] ?? 'Please enter a valid 10-digit Indian mobile number', ENT_QUOTES, 'UTF-8') ?></div>
+                                    </div>
                                 </div>
 
                                 <div class="col-md-6">
@@ -207,7 +264,14 @@ $isWhatsappConfigured = ($whatsappDigits !== '');
                                 </div>
                             </div>
 
-                            <div class="js-form-status mt-3" aria-live="polite"></div>
+                            <div class="js-form-status mt-3" aria-live="polite">
+                                <?php if ($contactServerWhatsappUrl !== ''): ?>
+                                    <div class="alert alert-success mb-0" role="status">
+                                        <strong>Enquiry Ready:</strong>
+                                        <a href="<?= htmlspecialchars($contactServerWhatsappUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" class="alert-link">Open WhatsApp to send your enquiry</a>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
 
                             <div class="mt-4">
                                 <button

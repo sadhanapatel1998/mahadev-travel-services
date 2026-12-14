@@ -159,7 +159,10 @@ $hasFooterLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.p
                 <?php endif; ?>
 
                 <form id="modalEnquiryForm" class="js-whatsapp-enquiry-form"
-                    data-whatsapp="<?= htmlspecialchars($whatsappDigits, ENT_QUOTES, 'UTF-8') ?>" novalidate>
+                    data-whatsapp="<?= htmlspecialchars($whatsappDigits, ENT_QUOTES, 'UTF-8') ?>"
+                    toolname="submit_travel_quote_enquiry"
+                    tooldescription="Prepare a WhatsApp travel quote enquiry with name, mobile number, required service, destination, and travel message."
+                    novalidate>
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label for="modalEnquiryName" class="form-label fw-semibold">Full Name <span
@@ -172,9 +175,13 @@ $hasFooterLogoFile = file_exists(__DIR__ . '/../assets/image/logo/mahadev-logo.p
                         <div class="col-md-6">
                             <label for="modalEnquiryMobile" class="form-label fw-semibold">Mobile Number <span
                                     class="text-danger">*</span></label>
-                            <input type="tel" class="form-control" id="modalEnquiryMobile" name="mobile"
-                                autocomplete="tel" inputmode="tel" placeholder="e.g., +91 98765 43210" required>
-                            <div class="invalid-feedback">Please enter a valid mobile number (7 to 15 digits).</div>
+                            <div class="input-group has-validation">
+                                <span class="input-group-text fw-semibold text-navy bg-ivory">+91</span>
+                                <input type="text" class="form-control" id="modalEnquiryMobile" name="mobile"
+                                    autocomplete="tel-national" inputmode="numeric" maxlength="10"
+                                    pattern="[6-9][0-9]{9}" placeholder="9876543210" required>
+                                <div class="invalid-feedback">Please enter a valid 10-digit Indian mobile number</div>
+                            </div>
                         </div>
 
                         <div class="col-md-6">

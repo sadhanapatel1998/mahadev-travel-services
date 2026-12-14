@@ -25,7 +25,6 @@ $hotelDestinations = [
                 </ol>
             </nav>
             <h1>Hotel Booking Assistance</h1>
-            <p class="lead">Curated stay options matched to your destination, neighbourhood preference, meal plan, and budget.</p>
         </div>
     </section>
 
